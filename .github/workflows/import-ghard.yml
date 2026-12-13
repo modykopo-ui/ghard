@@ -11,15 +11,15 @@ jobs:
       - name: Fetch and verify
         run: |
           set -euo pipefail
-          URL="https://tcvebuguucllcapxmyjj.supabase.co/storage/v1/object/public/site-build/ghard-0.47.apk"
+          URL="https://tcvebuguucllcapxmyjj.supabase.co/storage/v1/object/public/site-build/ghard-0.48.apk"
           curl -fsSL -o /tmp/ghard.apk "$URL"
-          echo "3cdd18799ac576265ead4602d1fe939b2359be22feb995dc04f629c1454c2fb8  /tmp/ghard.apk" | sha256sum -c -
+          echo "f608458b246257ddfe337a12513f340d92917ab8f51af2cf7d0f999e946e1ce4  /tmp/ghard.apk" | sha256sum -c -
           cp /tmp/ghard.apk ghard.apk
-          printf 'Ghard Android package: 0.47 (47)\nSHA-256: 3cdd18799ac576265ead4602d1fe939b2359be22feb995dc04f629c1454c2fb8\n' > release.txt
+          printf 'Ghard Android package: 0.48 (48)\nSHA-256: f608458b246257ddfe337a12513f340d92917ab8f51af2cf7d0f999e946e1ce4\n' > release.txt
       - name: Commit
         run: |
           git config user.name 'ghard-release-bot'
           git config user.email 'ghard-release-bot@users.noreply.github.com'
           git add ghard.apk release.txt
-          git commit -m 'Publish 0.47'
+          git commit -m 'Publish 0.48'
           git push
