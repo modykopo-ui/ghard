@@ -1,0 +1,25 @@
+name: Import Ghard APK
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch and verify
+        run: |
+          set -euo pipefail
+          URL="https://tcvebuguucllcapxmyjj.supabase.co/storage/v1/object/public/site-build/ghard-0.47.apk"
+          curl -fsSL -o /tmp/ghard.apk "$URL"
+          echo "3cdd18799ac576265ead4602d1fe939b2359be22feb995dc04f629c1454c2fb8  /tmp/ghard.apk" | sha256sum -c -
+          cp /tmp/ghard.apk ghard.apk
+          printf 'Ghard Android package: 0.47 (47)\nSHA-256: 3cdd18799ac576265ead4602d1fe939b2359be22feb995dc04f629c1454c2fb8\n' > release.txt
+      - name: Commit
+        run: |
+          git config user.name 'ghard-release-bot'
+          git config user.email 'ghard-release-bot@users.noreply.github.com'
+          git add ghard.apk release.txt
+          git commit -m 'Publish 0.47'
+          git push
