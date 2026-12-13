@@ -1,1 +1,1 @@
-Ghard Android package: 0.53 (53)
+Ghard Android package: 0.54 (54)
