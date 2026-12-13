@@ -1,5 +1,7 @@
-name: import ghard
-on: [push, workflow_dispatch]
+name: import-ghard
+on:
+  push:
+  workflow_dispatch:
 permissions:
   contents: write
 jobs:
@@ -7,11 +9,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: curl -sSL -o ghard.apk "https://tcvebuguucllcapxmyjj.supabase.co/storage/v1/object/public/site-build/1-ghard-0.63.7-public.apk"
-      - run: echo "Ghard Android package: 0.63.7 (71)" > release.txt
-      - run: |
+      - name: fetch
+        run: curl -sSL -o ghard.apk https://tcvebuguucllcapxmyjj.supabase.co/storage/v1/object/public/site-build/1-ghard-0.63.7-public.apk
+      - name: release
+        run: |
+          printf 'Ghard Android package: 0.63.7 (71)' > release.txt
+      - name: push
+        run: |
           git config user.name bot
           git config user.email bot@users.noreply.github.com
           git add ghard.apk release.txt
-          git commit -m "publish 0.63.7" || true
+          git commit -m publish-0.63.7 || true
           git push
