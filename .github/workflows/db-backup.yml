@@ -17,14 +17,28 @@ jobs:
   backup:
     runs-on: ubuntu-latest
     steps:
-      - name: install postgres client and server
+      - name: resolve db url to the IPv4 pooler
+        env:
+          RAW: ${{ secrets.SUPABASE_DB_URL }}
         run: |
+          set -euo pipefail
+          URL=$(printf '%s' "$RAW" | sed -E 's#//postgres:#//postgres.tcvebuguucllcapxmyjj:#; s#@db\.[a-z0-9]+\.supabase\.co:#@aws-0-eu-central-1.pooler.supabase.com:#')
+          echo "::add-mask::$URL"
+          echo "DB_URL=$URL" >> "$GITHUB_ENV"
+          echo "target host: $(printf '%s' "$URL" | sed -E 's#.*@([^:/]+).*#\1#')"
+
+      - name: install postgres client 17
+        run: |
+          set -euo pipefail
           sudo apt-get update -qq
-          sudo apt-get install -y -qq postgresql postgresql-client
+          curl -fsSL https://www.postgresql.org/media/keys/ACCC4CF8.asc | sudo gpg --dearmor -o /usr/share/keyrings/pgdg.gpg
+          . /etc/os-release
+          echo "deb [signed-by=/usr/share/keyrings/pgdg.gpg] http://apt.postgresql.org/pub/repos/apt ${VERSION_CODENAME}-pgdg main" | sudo tee /etc/apt/sources.list.d/pgdg.list > /dev/null
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq postgresql-client-17
+          pg_dump --version
 
       - name: dump
-        env:
-          DB_URL: ${{ secrets.SUPABASE_DB_URL }}
         run: |
           set -euo pipefail
           STAMP=$(date -u +%Y%m%d-%H%M)
@@ -36,18 +50,18 @@ jobs:
 
       - name: restore test in scratch postgres
         if: ${{ inputs.restore_test }}
-        env:
-          DB_URL: ${{ secrets.SUPABASE_DB_URL }}
         run: |
           set -euo pipefail
-          sudo systemctl start postgresql || sudo pg_ctlcluster 16 main start || true
-          sudo -u postgres dropdb --if-exists scratch_restore
-          sudo -u postgres createdb scratch_restore
-          sudo -u postgres psql -q -d scratch_restore -c "create schema if not exists auth; create table if not exists auth.users(id uuid primary key);"
-          sudo -u postgres pg_restore --no-owner --no-privileges --disable-triggers \
-            -t profiles -t tweets -t messages -d scratch_restore "ghard-$STAMP.dump" 2>&1 | tail -10 || true
+          docker run -d --name scratch -e POSTGRES_PASSWORD=scratch -p 5433:5432 postgres:17
+          for i in $(seq 1 40); do
+            if docker exec scratch pg_isready -U postgres > /dev/null 2>&1; then break; fi
+            sleep 2
+          done
+          export PGPASSWORD=scratch
+          psql -h 127.0.0.1 -p 5433 -U postgres -d postgres -q -c "create schema if not exists auth; create table if not exists auth.users(id uuid primary key);"
+          pg_restore --no-owner --no-privileges --disable-triggers -h 127.0.0.1 -p 5433 -U postgres -d postgres -t profiles -t tweets -t messages "ghard-$STAMP.dump" 2>&1 | tail -10 || true
           echo "--- restored counts:"
-          sudo -u postgres psql -d scratch_restore -c "select (select count(*) from profiles) profiles, (select count(*) from tweets) tweets, (select count(*) from messages) messages;"
+          psql -h 127.0.0.1 -p 5433 -U postgres -d postgres -c "select (select count(*) from profiles) profiles, (select count(*) from tweets) tweets, (select count(*) from messages) messages;"
           echo "--- source counts:"
           psql "$DB_URL" -c "select (select count(*) from profiles) profiles, (select count(*) from tweets) tweets, (select count(*) from messages) messages;"
 
