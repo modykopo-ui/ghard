@@ -1,0 +1,29 @@
+name: Publish Ghard APK
+on:
+  push:
+    paths:
+      - '.github/workflows/pub640rb.yml'
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch and verify
+        run: |
+          URL="https://tcvebuguucllcapxmyjj.supabase.co/storage/v1/object/public/site-build/2-ghard-0.63.18.apk"
+          curl -fsSL -o /tmp/ghard.apk "$URL"
+          echo "2e159cfcc73da21047b25c0b9592fe363ae21cdf28f5cd693fb6c4c440fcdcfa  /tmp/ghard.apk" | sha256sum -c -
+          cp /tmp/ghard.apk ghard.apk
+          {
+            printf 'Ghard Android package: 0.63.18 (82)\n'
+            printf 'SHA-256: 2e159cfcc73da21047b25c0b9592fe363ae21cdf28f5cd693fb6c4c440fcdcfa\n'
+          } > release.txt
+      - name: Commit
+        run: |
+          git config user.name 'ghard-release-bot'
+          git config user.email 'ghard-release-bot@users.noreply.github.com'
+          git add ghard.apk release.txt
+          git commit -m 'Rollback to 0.63.18 pending 0.64 icon'
+          git push
