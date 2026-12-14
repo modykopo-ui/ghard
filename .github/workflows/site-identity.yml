@@ -1,0 +1,32 @@
+name: Publish Ghard site identity
+on:
+  push:
+    paths:
+      - '.github/workflows/site-identity.yml'
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch and verify
+        run: |
+          B="https://tcvebuguucllcapxmyjj.supabase.co/storage/v1/object/public/site-build"
+          curl -fsSL -o /tmp/index.html "$B/3-index.html"
+          echo "919c2c22020272d730bcc5245ab09cf1da0e9f421e5c199ecfba36f00ac14aa5  /tmp/index.html" | sha256sum -c -
+          curl -fsSL -o /tmp/fonts.css "$B/4-fonts.css"
+          echo "cbe4521c0f24ad196b76b3e56b4e225d11681d12b2ebed51b94aee1fe121ac1f  /tmp/fonts.css" | sha256sum -c -
+          curl -fsSL -o /tmp/icon.png "$B/5-icon.png"
+          echo "dbddfe9fea1237778b12dbbe168481e74ddc26256bf1b280f63a70f11d691736  /tmp/icon.png" | sha256sum -c -
+          cp /tmp/index.html index.html
+          mkdir -p assets
+          cp /tmp/fonts.css assets/fonts.css
+          cp /tmp/icon.png assets/icon.png
+      - name: Commit
+        run: |
+          git config user.name "ghard-release-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add index.html assets/fonts.css assets/icon.png
+          git commit -m "Site: new brand identity (teal palette, Cairo font, new icon)"
+          git push
