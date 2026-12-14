@@ -1,0 +1,29 @@
+name: Publish Ghard 0.65.0
+on:
+  push:
+    paths:
+      - '.github/workflows/pub650.yml'
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch and verify
+        run: |
+          URL="https://tcvebuguucllcapxmyjj.supabase.co/storage/v1/object/public/site-build/1-ghard-0.65.0.apk"
+          curl -fsSL -o /tmp/ghard.apk "$URL"
+          echo "6a9b9f41a77bae708af8788a89f391872ea06fad9d8271d490557beda03ca2a2  /tmp/ghard.apk" | sha256sum -c -
+          cp /tmp/ghard.apk ghard.apk
+          {
+            printf 'Ghard Android package: 0.65.0 (84)\n'
+            printf 'SHA-256: 6a9b9f41a77bae708af8788a89f391872ea06fad9d8271d490557beda03ca2a2\n'
+          } > release.txt
+      - name: Commit
+        run: |
+          git config user.name 'ghard-release-bot'
+          git config user.email 'ghard-release-bot@users.noreply.github.com'
+          git add ghard.apk release.txt
+          git commit -m 'Publish 0.65.0 (pulse skin)'
+          git push
