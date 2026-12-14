@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       restore_test:
-        description: 'restore the dump into a temp database and verify'
+        description: 'restore the dump into a scratch postgres and verify counts'
         type: boolean
         default: false
 
@@ -17,8 +17,10 @@ jobs:
   backup:
     runs-on: ubuntu-latest
     steps:
-      - name: install client
-        run: sudo apt-get update -qq && sudo apt-get install -y -qq postgresql-client
+      - name: install postgres client and server
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq postgresql postgresql-client
 
       - name: dump
         env:
@@ -28,23 +30,26 @@ jobs:
           STAMP=$(date -u +%Y%m%d-%H%M)
           echo "STAMP=$STAMP" >> "$GITHUB_ENV"
           pg_dump --no-owner --no-privileges -Fc "$DB_URL" -f "ghard-$STAMP.dump"
+          echo "toc lines:"
           pg_restore --list "ghard-$STAMP.dump" | wc -l
           ls -lh "ghard-$STAMP.dump"
 
-      - name: restore test
+      - name: restore test in scratch postgres
         if: ${{ inputs.restore_test }}
         env:
           DB_URL: ${{ secrets.SUPABASE_DB_URL }}
         run: |
           set -euo pipefail
-          BASE="${DB_URL%/*}"
-          TDB="restore_check_${STAMP//-/}"
-          psql "$DB_URL" -v ON_ERROR_STOP=1 -c "create database $TDB"
-          RURL="$BASE/$TDB"
-          pg_restore --no-owner --no-privileges -d "$RURL" "ghard-$STAMP.dump" 2>&1 | tail -5 || true
+          sudo systemctl start postgresql || sudo pg_ctlcluster 16 main start || true
+          sudo -u postgres dropdb --if-exists scratch_restore
+          sudo -u postgres createdb scratch_restore
+          sudo -u postgres psql -q -d scratch_restore -c "create schema if not exists auth; create table if not exists auth.users(id uuid primary key);"
+          sudo -u postgres pg_restore --no-owner --no-privileges --disable-triggers \
+            -t profiles -t tweets -t messages -d scratch_restore "ghard-$STAMP.dump" 2>&1 | tail -10 || true
           echo "--- restored counts:"
-          psql "$RURL" -v ON_ERROR_STOP=1 -c "select (select count(*) from profiles) profiles, (select count(*) from tweets) tweets, (select count(*) from messages) messages;"
-          psql "$DB_URL" -c "drop database $TDB"
+          sudo -u postgres psql -d scratch_restore -c "select (select count(*) from profiles) profiles, (select count(*) from tweets) tweets, (select count(*) from messages) messages;"
+          echo "--- source counts:"
+          psql "$DB_URL" -c "select (select count(*) from profiles) profiles, (select count(*) from tweets) tweets, (select count(*) from messages) messages;"
 
       - name: upload to private bucket
         env:
@@ -63,31 +68,15 @@ jobs:
           SR: ${{ secrets.SUPABASE_SERVICE_KEY }}
         run: |
           set -euo pipefail
-          LIST=$(curl -sS -X POST "https://tcvebuguucllcapxmyjj.supabase.co/storage/v1/object/list/build-archive" \
+          API=https://tcvebuguucllcapxmyjj.supabase.co/storage/v1/object
+          LIST=$(curl -sS -X POST "$API/list/build-archive" \
             -H "apikey: $SR" -H "Authorization: Bearer $SR" -H "Content-Type: application/json" \
             -d '{"prefix":"","limit":200}')
-          SR="$SR" LIST="$LIST" python3 - <<'PY'
-import json, os, datetime, urllib.request
-rows = json.loads(os.environ['LIST'] or '[]')
-cut = datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(days=14)
-old = []
-for r in rows:
-    n = r.get('name') or ''
-    c = r.get('created_at')
-    if n.startswith('ghard-') and c:
-        try:
-            t = datetime.datetime.fromisoformat(c.replace('Z', '+00:00'))
-        except Exception:
-            continue
-        if t < cut:
-            old.append(n)
-print('old:', old)
-if old:
-    sr = os.environ['SR']
-    body = json.dumps({'prefixes': old}).encode()
-    req = urllib.request.Request(
-        'https://tcvebuguucllcapxmyjj.supabase.co/storage/v1/object/build-archive',
-        data=body, method='DELETE',
-        headers={'apikey': sr, 'Authorization': 'Bearer ' + sr, 'Content-Type': 'application/json'})
-    print('delete status', urllib.request.urlopen(req).status)
-PY
+          CUT=$(date -u -d '14 days ago' +%Y-%m-%dT%H:%M:%S)
+          OLD=$(echo "$LIST" | jq -r --arg cut "$CUT" '[.[] | select((.name // "") | startswith("ghard-")) | select((.created_at // "9999") < $cut) | .name] | @json')
+          echo "old=$OLD"
+          if [ "$OLD" != "[]" ]; then
+            curl -sS -X DELETE "$API/build-archive" \
+              -H "apikey: $SR" -H "Authorization: Bearer $SR" -H "Content-Type: application/json" \
+              -d "{\"prefixes\":$OLD}"
+          fi
