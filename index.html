@@ -4,7 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>غرد — تطبيق تغريدات عربي</title>
-<meta name="description" content="تطبيق تغريدات عربي، غرّد في 50 حرف">
+<meta name="description" content="تطبيق تغريدات عربي، غرّد في 200 حرف">
+<meta property="og:title" content="غرد — تطبيق تغريدات عربي">
+<meta property="og:description" content="غرّد في 200 حرف، بالعربي وبشكل بسيط.">
+<meta property="og:image" content="https://tcvebuguucllcapxmyjj.supabase.co/storage/v1/object/public/site-build/site-01-feed.png">
 <meta name="theme-color" content="#1D9BF0">
 <link rel="icon" href="assets/icon.png" type="image/png">
 <link rel="apple-touch-icon" href="assets/icon.png">
@@ -12,52 +15,69 @@
 <style>
   *, *::before, *::after { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; }
+  :root {
+    --bg: #ffffff;
+    --ink: #2B2B43;
+    --muted: rgba(43, 43, 67, .62);
+    --dim: rgba(43, 43, 67, .55);
+    --line: rgba(43, 43, 67, .12);
+    --chip: rgba(43, 43, 67, .06);
+    --glow: rgba(29, 155, 240, .13);
+    --brand: #1D9BF0;
+  }
+  html[data-theme="dark"] {
+    --bg: #000000;
+    --ink: #E7E9EA;
+    --muted: rgba(231, 233, 234, .64);
+    --dim: rgba(231, 233, 234, .55);
+    --line: rgba(231, 233, 234, .16);
+    --chip: rgba(231, 233, 234, .09);
+    --glow: rgba(29, 155, 240, .22);
+  }
   body {
     margin: 0;
-    background: #ffffff;
-    color: #2B2B43;
+    background: var(--bg);
+    color: var(--ink);
     font-family: "IBM Plex Sans Arabic", system-ui, "Segoe UI", Tahoma, "Noto Sans Arabic", sans-serif;
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
+    transition: background .2s ease, color .2s ease;
   }
   body::before {
     content: "";
     position: fixed;
     inset: 0 0 auto 0;
     height: 420px;
-    background: radial-gradient(120% 100% at 50% 0%, rgba(29, 155, 240, .13), rgba(29, 155, 240, 0) 70%);
+    background: radial-gradient(120% 100% at 50% 0%, var(--glow), rgba(29, 155, 240, 0) 70%);
     pointer-events: none;
     z-index: -1;
   }
   .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
 
-  .hero { text-align: center; padding: 56px 0 8px; }
-  .logo {
-    display: block;
-    width: 64px;
-    height: 64px;
-    margin: 0 auto 18px;
-    border-radius: 18px;
-    box-shadow: 0 8px 20px rgba(43, 43, 67, .18);
+  .topbar { display: flex; align-items: center; gap: 8px; padding: 16px 0 0; }
+  .spacer { flex: 1 1 auto; }
+  .tbtn {
+    display: inline-flex; align-items: center; gap: 7px;
+    border: 1px solid var(--line);
+    background: var(--chip);
+    color: var(--ink);
+    font: inherit; font-size: 13.5px; font-weight: 600;
+    padding: 8px 14px; border-radius: 999px; cursor: pointer;
+    transition: background .15s ease, border-color .15s ease;
   }
+  .tbtn:hover { border-color: var(--brand); }
+  .tbtn svg { width: 17px; height: 17px; flex: 0 0 auto; }
+  .tbtn:focus-visible { outline: 3px solid rgba(29, 155, 240, .45); outline-offset: 2px; }
+
+  .hero { text-align: center; padding: 40px 0 8px; }
+  .logo { display: block; width: 64px; height: 64px; margin: 0 auto 18px; border-radius: 18px; box-shadow: 0 8px 20px rgba(0, 0, 0, .18); }
   h1 { margin: 0 0 10px; font-size: 44px; line-height: 1.15; font-weight: 700; }
-  .tag {
-    margin: 0 auto 26px;
-    max-width: 22em;
-    font-size: 17px;
-    color: rgba(43, 43, 67, .62);
-  }
+  .tag { margin: 0 auto 26px; max-width: 24em; font-size: 17px; color: var(--muted); }
   .btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    padding: 15px 34px;
-    border-radius: 999px;
-    background: #1D9BF0;
-    color: #fff;
-    font-size: 18px;
-    font-weight: 600;
-    text-decoration: none;
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 15px 34px; border-radius: 999px;
+    background: var(--brand); color: #fff;
+    font-size: 18px; font-weight: 600; text-decoration: none;
     box-shadow: 0 12px 26px rgba(29, 155, 240, .30);
     transition: transform .15s ease, box-shadow .15s ease;
   }
@@ -65,149 +85,177 @@
   .btn:active { transform: translateY(0); }
   .btn:focus-visible { outline: 3px solid rgba(29, 155, 240, .45); outline-offset: 3px; }
   .btn svg { width: 20px; height: 20px; flex: 0 0 auto; }
-
-  .verline {
-    margin: 14px 0 0;
-    font-size: 13px;
-    color: rgba(43, 43, 67, .55);
-  }
+  .verline { margin: 14px 0 0; font-size: 13px; color: var(--dim); }
 
   .shots {
-    display: flex;
-    gap: 16px;
-    margin: 0 -20px;
-    padding: 34px 20px 10px;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scrollbar-width: none;
-    -webkit-overflow-scrolling: touch;
+    display: flex; gap: 16px; margin: 0 -20px; padding: 34px 20px 10px;
+    overflow-x: auto; scroll-snap-type: x mandatory;
+    scrollbar-width: none; -webkit-overflow-scrolling: touch;
   }
   .shots::-webkit-scrollbar { display: none; }
   .phone {
-    flex: 0 0 auto;
-    width: 228px;
-    margin: 0;
-    padding: 7px;
-    border-radius: 32px;
-    background: #2B2B43;
-    scroll-snap-align: center;
-    box-shadow: 0 16px 34px rgba(43, 43, 67, .18);
+    flex: 0 0 auto; width: 232px; border-radius: 26px; overflow: hidden;
+    background: var(--chip); border: 1px solid var(--line);
+    scroll-snap-align: center; box-shadow: 0 10px 26px rgba(0, 0, 0, .12);
   }
-  .phone img { display: block; width: 100%; height: auto; border-radius: 26px; background: #fff; }
+  .phone img { display: block; width: 100%; height: auto; }
+  .cap { text-align: center; font-size: 13px; color: var(--dim); padding: 10px 6px 12px; }
 
-  .foot {
-    margin-top: 40px;
-    padding: 22px 0 72px;
-    border-top: 1px solid rgba(43, 43, 67, .08);
-    text-align: center;
-    font-size: 13px;
-    color: rgba(43, 43, 67, .45);
-  }
+  footer { text-align: center; padding: 34px 0 48px; font-size: 13px; color: var(--dim); }
+  footer a { color: var(--brand); text-decoration: none; }
 
-  @media (min-width: 640px) {
-    .hero { padding: 72px 0 12px; }
-    h1 { font-size: 52px; }
-    .shots {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
-      margin: 0;
-      padding: 44px 0 8px;
-      overflow: visible;
-    }
-    .phone { width: auto; padding: 6px; border-radius: 26px; }
-    .phone img { border-radius: 21px; }
+  @media (max-width: 560px) {
+    h1 { font-size: 34px; }
+    .tag { font-size: 15.5px; }
+    .hero { padding-top: 28px; }
   }
-  @media (min-width: 1080px) {
-    .shots { grid-template-columns: repeat(5, 1fr); }
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
   }
 </style>
 </head>
 <body>
-  <div class="wrap">
-    <header class="hero">
-      <img class="logo" src="assets/icon.png" alt="شعار تطبيق غرد" width="64" height="64">
-      <h1>غرد</h1>
-      <p class="tag">تطبيق تغريدات عربي، غرّد في 50 حرف</p>
-      <a class="btn" href="ghard.apk" download="ghard.apk">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M12 3v12"></path>
-          <path d="M7 11l5 5 5-5"></path>
-          <path d="M4 20h16"></path>
-        </svg>
-        <span>حمّل التطبيق</span>
-      </a>
-      <p class="verline" data-version hidden></p>
-    </header>
-
-    <section class="shots" aria-label="صور من التطبيق">
-      <figure class="phone">
-        <img src="assets/01-feed.png" alt="لقطة من شاشة التغريدات في غرد" width="1170" height="2532" fetchpriority="high">
-      </figure>
-      <figure class="phone">
-        <img src="assets/02-profile.png" alt="لقطة من صفحة الحساب في غرد" width="1170" height="2532">
-      </figure>
-      <figure class="phone">
-        <img src="assets/03-comments.png" alt="لقطة من التعليقات في غرد" width="1170" height="2532">
-      </figure>
-      <figure class="phone">
-        <img src="assets/04-verification.png" alt="لقطة من شاشة التوثيق في غرد" width="1170" height="2532">
-      </figure>
-      <figure class="phone">
-        <img src="assets/05-compose.png" alt="لقطة من شاشة كتابة تغريدة في غرد" width="1170" height="2532">
-      </figure>
-    </section>
-
-    <footer class="foot">غرد<span data-version data-prefix=" — " hidden></span></footer>
+<div class="wrap">
+  <div class="topbar">
+    <button class="tbtn" id="langBtn" type="button" aria-label="تغيير اللغة">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 2.5 15.4 0 18M12 3c-2.5 2.6-2.5 15.4 0 18"/></svg>
+      <span id="langLabel">English</span>
+    </button>
+    <span class="spacer"></span>
+    <button class="tbtn" id="themeBtn" type="button" aria-label="تغيير المظهر">
+      <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.6 12h2.2M19.2 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
+      <span id="themeLabel">غامق</span>
+    </button>
   </div>
-  <script>
-    /* ↓ بدّل السطر ده بس لما يوصلك الرابط: رابط الإعدادات الحية + الترويسات + أسماء الحقول ↓ */
-    const APP_CONFIG = { url: "https://tcvebuguucllcapxmyjj.supabase.co/rest/v1/app_config?select=latest_version_code,min_version_code,latest_version_name,apk_url,note&id=eq.1", headers: { apikey: "sb_publishable_Jdz-jaBY_JWHvZDMomRhFQ_JXm-3_YO", Authorization: "Bearer sb_publishable_Jdz-jaBY_JWHvZDMomRhFQ_JXm-3_YO" }, version_name: "latest_version_name", version_code: "latest_version_code", apk_url: "apk_url" };
-    /* ↑↑↑ ↑↑↑ */
-    (function () {
-      var cfg = APP_CONFIG || {};
-      var btn = document.querySelector(".btn");
-      var slots = document.querySelectorAll("[data-version]");
-      if (!cfg.url || !window.fetch) return;
-      var done = false;
-      var ctrl = "AbortController" in window ? new AbortController() : null;
-      var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 4000);
-      function finish() {
-        if (done) return;
-        done = true;
-        clearTimeout(timer);
-      }
-      fetch(cfg.url, {
-        headers: cfg.headers || {},
-        cache: "no-store",
-        mode: "cors",
-        signal: ctrl ? ctrl.signal : undefined
-      })
-        .then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
-        .then(function (data) {
-          var row = Array.isArray(data) ? data[0] : data;
-          if (!row || typeof row !== "object") return;
-          var name = row[cfg.version_name];
-          var code = row[cfg.version_code];
-          if (name) {
-            var text = "الإصدار " + name + (code !== undefined && code !== null && code !== "" ? " (" + code + ")" : "");
-            for (var i = 0; i < slots.length; i++) {
-              slots[i].textContent = (slots[i].getAttribute("data-prefix") || "") + text;
-              slots[i].hidden = false;
-            }
-          }
-          var apk = row[cfg.apk_url];
-          if (typeof apk === "string" && apk.trim()) {
-            var raw = apk.trim();
-            /* رابط كامل https، أو مسار بيتحسب من مجلد الصفحة عشان يشتغل تحت مسار فرعي زي /ghard/ */
-            var url = /^https?:\/\//i.test(raw) ? raw : new URL(raw.replace(/^\/+/, ""), document.baseURI).href;
-            var proto = new URL(url).protocol;
-            if (proto === "http:" || proto === "https:") btn.setAttribute("href", url);
-          }
-        })
-        .catch(function () { /* الفشل صامت: الزرار بيفضل شغال على الملف المحلي ومفيش رقم إصدار بيتعرض */ })
-        .then(finish, finish);
-    })();
-  </script>
+
+  <div class="hero">
+    <img class="logo" src="assets/icon.png" alt="شعار تطبيق غرد" width="64" height="64">
+    <h1 data-i18n="title">غرد</h1>
+    <p class="tag" data-i18n="tag">تطبيق تغريدات عربي، غرّد في 200 حرف</p>
+    <a class="btn" href="ghard.apk" download>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7.5 10.5 12 15l4.5-4.5"/><path d="M4 20h16"/></svg>
+      <span data-i18n="download">حمّل التطبيق</span>
+    </a>
+    <p class="verline" data-version hidden></p>
+  </div>
+
+  <div class="shots">
+    <div class="phone"><img src="https://tcvebuguucllcapxmyjj.supabase.co/storage/v1/object/public/site-build/site-01-feed.png" alt="لقطة من شاشة التغريدات في غرد" width="1170" height="2532" fetchpriority="high"><div class="cap" data-i18n="cap1">الفيد</div></div>
+    <div class="phone"><img src="https://tcvebuguucllcapxmyjj.supabase.co/storage/v1/object/public/site-build/site-02-profile.png" alt="لقطة من صفحة الحساب في غرد" width="1170" height="2532"><div class="cap" data-i18n="cap2">الحساب</div></div>
+    <div class="phone"><img src="https://tcvebuguucllcapxmyjj.supabase.co/storage/v1/object/public/site-build/site-03-comments.png" alt="لقطة من التعليقات في غرد" width="1170" height="2532"><div class="cap" data-i18n="cap3">التعليقات</div></div>
+    <div class="phone"><img src="https://tcvebuguucllcapxmyjj.supabase.co/storage/v1/object/public/site-build/site-04-notifications.png" alt="لقطة من الإشعارات في غرد" width="1170" height="2532"><div class="cap" data-i18n="cap4">الإشعارات</div></div>
+    <div class="phone"><img src="https://tcvebuguucllcapxmyjj.supabase.co/storage/v1/object/public/site-build/site-05-chat.png" alt="لقطة من الرسايل في غرد" width="1170" height="2532"><div class="cap" data-i18n="cap5">الرسايل</div></div>
+    <div class="phone"><img src="https://tcvebuguucllcapxmyjj.supabase.co/storage/v1/object/public/site-build/site-06-dark.png" alt="لقطة من الوضع الغامق في غرد" width="1170" height="2532"><div class="cap" data-i18n="cap6">الوضع الغامق</div></div>
+  </div>
+
+  <footer>
+    <span data-i18n="foot">غرد — تطبيق تغريدات عربي</span> ·
+    <a href="release.txt" data-i18n="rel">ملف الإصدار</a>
+  </footer>
+</div>
+
+<script>
+(function () {
+  var I18N = {
+    ar: {
+      dir: 'rtl', code: 'ar',
+      title: 'غرد',
+      tag: 'تطبيق تغريدات عربي، غرّد في 200 حرف',
+      download: 'حمّل التطبيق',
+      cap1: 'الفيد', cap2: 'الحساب', cap3: 'التعليقات', cap4: 'الإشعارات', cap5: 'الرسايل', cap6: 'الوضع الغامق',
+      foot: 'غرد — تطبيق تغريدات عربي',
+      rel: 'ملف الإصدار',
+      toDark: 'غامق', toLight: 'فاتح',
+      lang: 'English',
+      ver: 'الإصدار '
+    },
+    en: {
+      dir: 'ltr', code: 'en',
+      title: 'Ghard',
+      tag: 'An Arabic micro-blogging app. Say it in 200 characters.',
+      download: 'Download the app',
+      cap1: 'Feed', cap2: 'Profile', cap3: 'Comments', cap4: 'Notifications', cap5: 'Messages', cap6: 'Dark mode',
+      foot: 'Ghard — an Arabic micro-blogging app',
+      rel: 'Release file',
+      toDark: 'Dark', toLight: 'Light',
+      lang: 'العربية',
+      ver: 'Version '
+    }
+  };
+  var html = document.documentElement;
+  var themeBtn = document.getElementById('themeBtn');
+  var themeLabel = document.getElementById('themeLabel');
+  var langBtn = document.getElementById('langBtn');
+  var langLabel = document.getElementById('langLabel');
+
+  function store(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function read(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+
+  var lang = read('ghard_site_lang') === 'en' ? 'en' : 'ar';
+  var theme = read('ghard_site_theme');
+  if (theme !== 'dark' && theme !== 'light') {
+    theme = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+  }
+
+  function applyLang() {
+    var d = I18N[lang];
+    html.lang = d.code;
+    html.dir = d.dir;
+    document.title = lang === 'ar' ? 'غرد — تطبيق تغريدات عربي' : 'Ghard — an Arabic micro-blogging app';
+    var els = document.querySelectorAll('[data-i18n]');
+    for (var i = 0; i < els.length; i++) {
+      var k = els[i].getAttribute('data-i18n');
+      if (d[k] !== undefined) els[i].textContent = d[k];
+    }
+    langLabel.textContent = d.lang;
+    langBtn.setAttribute('aria-label', lang === 'ar' ? 'Switch to English' : 'التبديل إلى العربية');
+    themeLabel.textContent = theme === 'dark' ? d.toLight : d.toDark;
+    paintVersion();
+  }
+
+  function applyTheme() {
+    html.setAttribute('data-theme', theme);
+    var d = I18N[lang];
+    themeLabel.textContent = theme === 'dark' ? d.toLight : d.toDark;
+    themeBtn.setAttribute('aria-label', theme === 'dark' ? 'Switch to light mode' : 'التبديل إلى الوضع الغامق');
+    var icon = document.getElementById('themeIcon');
+    icon.innerHTML = theme === 'dark'
+      ? '<path d="M20.5 14.2A8.6 8.6 0 1 1 9.8 3.5a6.9 6.9 0 0 0 10.7 10.7Z"/>'
+      : '<circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.6 12h2.2M19.2 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/>';
+  }
+
+  var cfg = null;
+  function paintVersion() {
+    var slots = document.querySelectorAll('[data-version]');
+    if (!slots.length) return;
+    if (!cfg) { for (var j = 0; j < slots.length; j++) slots[j].hidden = true; return; }
+    var name = cfg.latest_version_name, code = cfg.latest_version_code;
+    if (!name) { for (var k = 0; k < slots.length; k++) slots[k].hidden = true; return; }
+    var text = I18N[lang].ver + name + (code !== undefined && code !== null ? ' (' + code + ')' : '');
+    for (var i = 0; i < slots.length; i++) { slots[i].textContent = text; slots[i].hidden = false; }
+  }
+
+  themeBtn.addEventListener('click', function () {
+    theme = theme === 'dark' ? 'light' : 'dark';
+    store('ghard_site_theme', theme);
+    applyTheme();
+  });
+  langBtn.addEventListener('click', function () {
+    lang = lang === 'ar' ? 'en' : 'ar';
+    store('ghard_site_lang', lang);
+    applyLang();
+  });
+
+  applyTheme();
+  applyLang();
+
+  /* رقم الإصدار المنشور من app_config */
+  fetch('https://tcvebuguucllcapxmyjj.supabase.co/rest/v1/app_config?id=eq.1&select=latest_version_code,latest_version_name', {
+    headers: { apikey: 'sb_publishable_Jdz-jaBY_JWHvZDMomRhFQ_JXm-3_YO', Authorization: 'Bearer sb_publishable_Jdz-jaBY_JWHvZDMomRhFQ_JXm-3_YO' }
+  }).then(function (r) { return r.json(); }).then(function (rows) {
+    if (rows && rows[0]) { cfg = rows[0]; paintVersion(); }
+  }).catch(function () {});
+})();
+</script>
 </body>
 </html>
