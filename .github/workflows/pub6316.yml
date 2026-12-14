@@ -1,0 +1,29 @@
+name: Publish Ghard APK
+on:
+  push:
+    paths:
+      - '.github/workflows/pub6316.yml'
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch and verify
+        run: |
+          URL="https://tcvebuguucllcapxmyjj.supabase.co/storage/v1/object/public/site-build/ghard-0.63.16.apk"
+          curl -fsSL -o /tmp/ghard.apk "$URL"
+          echo "7635ec5247786833532d0137793d6b9e81824eb5021a2e5ce5babf98399f9fff  /tmp/ghard.apk" | sha256sum -c -
+          cp /tmp/ghard.apk ghard.apk
+          {
+            printf 'Ghard Android package: 0.63.16 (80)\n'
+            printf 'SHA-256: 7635ec5247786833532d0137793d6b9e81824eb5021a2e5ce5babf98399f9fff\n'
+          } > release.txt
+      - name: Commit
+        run: |
+          git config user.name 'ghard-release-bot'
+          git config user.email 'ghard-release-bot@users.noreply.github.com'
+          git add ghard.apk release.txt
+          git commit -m 'Publish 0.63.16'
+          git push
