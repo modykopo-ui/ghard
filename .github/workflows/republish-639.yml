@@ -1,5 +1,6 @@
 name: republish-639
 on:
+  push:
   workflow_dispatch:
 permissions:
   contents: write
