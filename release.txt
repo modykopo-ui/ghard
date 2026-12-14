@@ -1,2 +1,2 @@
-Ghard Android package: 0.63.18 (82)
-SHA-256: 2e159cfcc73da21047b25c0b9592fe363ae21cdf28f5cd693fb6c4c440fcdcfa
+Ghard Android package: 0.64.0 (83)
+SHA-256: 36baf7d21728dfe9a0cd4da17dd9d9c39d74d87f68d3b13565c54a42e78a6a7d
