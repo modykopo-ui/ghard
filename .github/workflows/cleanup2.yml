@@ -1,0 +1,20 @@
+name: Cleanup publish workflow
+on:
+  push:
+    paths:
+      - '.github/workflows/cleanup2.yml'
+permissions:
+  contents: write
+jobs:
+  clean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Remove publish workflow
+        run: |
+          git config user.name 'ghard-release-bot'
+          git config user.email 'ghard-release-bot@users.noreply.github.com'
+          git rm -f .github/workflows/pub6316.yml || true
+          git rm -f .github/workflows/cleanup2.yml || true
+          git commit -m 'Remove temp publish workflow' || true
+          git push || true
