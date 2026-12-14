@@ -1,0 +1,29 @@
+name: Publish Ghard 0.64.0 icon
+on:
+  push:
+    paths:
+      - '.github/workflows/pub640i.yml'
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch and verify
+        run: |
+          URL="https://tcvebuguucllcapxmyjj.supabase.co/storage/v1/object/public/site-build/2-ghard-0640-final.apk"
+          curl -fsSL -o /tmp/ghard.apk "$URL"
+          echo "36baf7d21728dfe9a0cd4da17dd9d9c39d74d87f68d3b13565c54a42e78a6a7d  /tmp/ghard.apk" | sha256sum -c -
+          cp /tmp/ghard.apk ghard.apk
+          {
+            printf 'Ghard Android package: 0.64.0 (83)\n'
+            printf 'SHA-256: 36baf7d21728dfe9a0cd4da17dd9d9c39d74d87f68d3b13565c54a42e78a6a7d\n'
+          } > release.txt
+      - name: Commit
+        run: |
+          git config user.name 'ghard-release-bot'
+          git config user.email 'ghard-release-bot@users.noreply.github.com'
+          git add ghard.apk release.txt
+          git commit -m 'Publish 0.64.0 with new icon'
+          git push
