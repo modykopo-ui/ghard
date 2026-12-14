@@ -1,1 +1,1 @@
-Ghard Android package: 0.63.11 (75)
+Ghard Android package: 0.63.12 (76)
