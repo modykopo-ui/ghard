@@ -1,0 +1,24 @@
+name: Update site screenshots 0.65.1
+on:
+  push:
+    paths:
+      - '.github/workflows/site651.yml'
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch index
+        run: |
+          curl -fsSL -o /tmp/index.html "https://tcvebuguucllcapxmyjj.supabase.co/storage/v1/object/public/site-build/14-index-651.html"
+          echo "4ebb09728a9668351a3ef745468439278170039fa4ffd56966e23471acdefee9  /tmp/index.html" | sha256sum -c -
+          cp /tmp/index.html index.html
+      - name: Commit
+        run: |
+          git config user.name 'ghard-release-bot'
+          git config user.email 'ghard-release-bot@users.noreply.github.com'
+          git add index.html
+          git commit -m 'Update site screenshots to 0.65.1'
+          git push
