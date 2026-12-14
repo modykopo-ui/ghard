@@ -8,7 +8,8 @@
 <meta property="og:title" content="غرد — تطبيق تغريدات عربي">
 <meta property="og:description" content="غرّد في 200 حرف، بالعربي وبشكل بسيط.">
 <meta property="og:image" content="https://tcvebuguucllcapxmyjj.supabase.co/storage/v1/object/public/site-build/site-01-feed.png">
-<meta name="theme-color" content="#1D9BF0">
+<meta name="theme-color" content="#F4F1E9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0A100F" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="assets/icon.png" type="image/png">
 <link rel="apple-touch-icon" href="assets/icon.png">
 <link rel="stylesheet" href="assets/fonts.css">
@@ -16,29 +17,38 @@
   *, *::before, *::after { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; }
   :root {
-    --bg: #ffffff;
-    --ink: #2B2B43;
-    --muted: rgba(43, 43, 67, .62);
-    --dim: rgba(43, 43, 67, .55);
-    --line: rgba(43, 43, 67, .12);
-    --chip: rgba(43, 43, 67, .06);
-    --glow: rgba(29, 155, 240, .13);
-    --brand: #1D9BF0;
+    --bg: #F4F1E9;
+    --ink: #0A100F;
+    --muted: rgba(10, 16, 15, .64);
+    --dim: rgba(10, 16, 15, .55);
+    --line: rgba(10, 16, 15, .12);
+    --chip: rgba(10, 16, 15, .06);
+    --glow: rgba(11, 122, 107, .14);
+    --glow-0: rgba(11, 122, 107, 0);
+    --brand: #0B7A6B;
+    --on-brand: #FFFFFF;
+    --brand-ring: rgba(11, 122, 107, .42);
+    --brand-shadow: rgba(11, 122, 107, .28);
   }
   html[data-theme="dark"] {
-    --bg: #000000;
-    --ink: #E7E9EA;
-    --muted: rgba(231, 233, 234, .64);
-    --dim: rgba(231, 233, 234, .55);
-    --line: rgba(231, 233, 234, .16);
-    --chip: rgba(231, 233, 234, .09);
-    --glow: rgba(29, 155, 240, .22);
+    --bg: #0A100F;
+    --ink: #F4F1E9;
+    --muted: rgba(244, 241, 233, .66);
+    --dim: rgba(244, 241, 233, .55);
+    --line: rgba(244, 241, 233, .16);
+    --chip: rgba(244, 241, 233, .08);
+    --glow: rgba(53, 198, 172, .20);
+    --glow-0: rgba(53, 198, 172, 0);
+    --brand: #35C6AC;
+    --on-brand: #06231F;
+    --brand-ring: rgba(53, 198, 172, .45);
+    --brand-shadow: rgba(53, 198, 172, .26);
   }
   body {
     margin: 0;
     background: var(--bg);
     color: var(--ink);
-    font-family: "IBM Plex Sans Arabic", system-ui, "Segoe UI", Tahoma, "Noto Sans Arabic", sans-serif;
+    font-family: "Cairo", system-ui, "Segoe UI", Tahoma, "Noto Sans Arabic", sans-serif;
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
     transition: background .2s ease, color .2s ease;
@@ -48,7 +58,7 @@
     position: fixed;
     inset: 0 0 auto 0;
     height: 420px;
-    background: radial-gradient(120% 100% at 50% 0%, var(--glow), rgba(29, 155, 240, 0) 70%);
+    background: radial-gradient(120% 100% at 50% 0%, var(--glow), var(--glow-0) 70%);
     pointer-events: none;
     z-index: -1;
   }
@@ -67,23 +77,23 @@
   }
   .tbtn:hover { border-color: var(--brand); }
   .tbtn svg { width: 17px; height: 17px; flex: 0 0 auto; }
-  .tbtn:focus-visible { outline: 3px solid rgba(29, 155, 240, .45); outline-offset: 2px; }
+  .tbtn:focus-visible { outline: 3px solid var(--brand-ring); outline-offset: 2px; }
 
   .hero { text-align: center; padding: 40px 0 8px; }
-  .logo { display: block; width: 64px; height: 64px; margin: 0 auto 18px; border-radius: 18px; box-shadow: 0 8px 20px rgba(0, 0, 0, .18); }
+  .logo { display: block; width: 64px; height: 64px; margin: 0 auto 18px; border-radius: 18px; box-shadow: 0 10px 24px var(--brand-shadow); }
   h1 { margin: 0 0 10px; font-size: 44px; line-height: 1.15; font-weight: 700; }
   .tag { margin: 0 auto 26px; max-width: 24em; font-size: 17px; color: var(--muted); }
   .btn {
     display: inline-flex; align-items: center; gap: 10px;
     padding: 15px 34px; border-radius: 999px;
-    background: var(--brand); color: #fff;
+    background: var(--brand); color: var(--on-brand);
     font-size: 18px; font-weight: 600; text-decoration: none;
-    box-shadow: 0 12px 26px rgba(29, 155, 240, .30);
+    box-shadow: 0 12px 26px var(--brand-shadow);
     transition: transform .15s ease, box-shadow .15s ease;
   }
-  .btn:hover { transform: translateY(-2px); box-shadow: 0 16px 32px rgba(29, 155, 240, .36); }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 16px 32px var(--brand-shadow); }
   .btn:active { transform: translateY(0); }
-  .btn:focus-visible { outline: 3px solid rgba(29, 155, 240, .45); outline-offset: 3px; }
+  .btn:focus-visible { outline: 3px solid var(--brand-ring); outline-offset: 3px; }
   .btn svg { width: 20px; height: 20px; flex: 0 0 auto; }
   .verline { margin: 14px 0 0; font-size: 13px; color: var(--dim); }
 
