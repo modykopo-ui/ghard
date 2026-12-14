@@ -74,7 +74,7 @@ jobs:
           curl -sS -f -X POST "$B/ghard-$STAMP.dump" \
             -H "apikey: $SR" -H "Authorization: Bearer $SR" \
             -H "Content-Type: application/octet-stream" \
-            -H "x-upsert: true" --data-binary "ghard-$STAMP.dump"
+            -H "x-upsert: true" --data-binary "@ghard-$STAMP.dump"
           echo "uploaded ghard-$STAMP.dump"
 
       - name: retention 14 days
