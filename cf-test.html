@@ -1,0 +1,21 @@
+<!doctype html><meta charset="utf-8"><title>cf test</title>
+<div id="ts"></div><pre id="out">waiting</pre>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
+<script>
+var K='sb_publishable_Jdz-jaBY_JWHvZDMomRhFQ_JXm-3_YO';
+var out=document.getElementById('out');
+function log(m){ out.textContent += '\n' + m; }
+function ready(cb){ if (window.turnstile && window.turnstile.render) return cb(); setTimeout(function(){ ready(cb); }, 200); }
+ready(function(){
+  window.turnstile.render('#ts', { sitekey: '0x4AAAAAAAGu0WawrtrYtOD9C', callback: function(token){
+    log('token:' + token.slice(0,14));
+    var email = 'cf' + Date.now() + '@example.com';
+    fetch('https://tcvebuguucllcapxmyjj.supabase.co/auth/v1/signup', {
+      method: 'POST', headers: { apikey: K, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: email, password: 'Passw0rd!2345', gotrue_meta_security: { captcha_token: token } })
+    }).then(function(r){ return r.text().then(function(t){ log('signup:' + r.status + ' ' + t.slice(0,140)); }); },
+            function(e){ log('signup-error:' + e); });
+  }});
+  log('widget-rendered');
+});
+</script>
