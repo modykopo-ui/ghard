@@ -1,0 +1,93 @@
+name: db-backup
+
+on:
+  schedule:
+    - cron: '0 1 * * *'
+  workflow_dispatch:
+    inputs:
+      restore_test:
+        description: 'restore the dump into a temp database and verify'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    steps:
+      - name: install client
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq postgresql-client
+
+      - name: dump
+        env:
+          DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+        run: |
+          set -euo pipefail
+          STAMP=$(date -u +%Y%m%d-%H%M)
+          echo "STAMP=$STAMP" >> "$GITHUB_ENV"
+          pg_dump --no-owner --no-privileges -Fc "$DB_URL" -f "ghard-$STAMP.dump"
+          pg_restore --list "ghard-$STAMP.dump" | wc -l
+          ls -lh "ghard-$STAMP.dump"
+
+      - name: restore test
+        if: ${{ inputs.restore_test }}
+        env:
+          DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+        run: |
+          set -euo pipefail
+          BASE="${DB_URL%/*}"
+          TDB="restore_check_${STAMP//-/}"
+          psql "$DB_URL" -v ON_ERROR_STOP=1 -c "create database $TDB"
+          RURL="$BASE/$TDB"
+          pg_restore --no-owner --no-privileges -d "$RURL" "ghard-$STAMP.dump" 2>&1 | tail -5 || true
+          echo "--- restored counts:"
+          psql "$RURL" -v ON_ERROR_STOP=1 -c "select (select count(*) from profiles) profiles, (select count(*) from tweets) tweets, (select count(*) from messages) messages;"
+          psql "$DB_URL" -c "drop database $TDB"
+
+      - name: upload to private bucket
+        env:
+          SR: ${{ secrets.SUPABASE_SERVICE_KEY }}
+        run: |
+          set -euo pipefail
+          B=https://tcvebuguucllcapxmyjj.supabase.co/storage/v1/object/build-archive
+          curl -sS -f -X POST "$B/ghard-$STAMP.dump" \
+            -H "apikey: $SR" -H "Authorization: Bearer $SR" \
+            -H "Content-Type: application/octet-stream" \
+            -H "x-upsert: true" --data-binary "ghard-$STAMP.dump"
+          echo "uploaded ghard-$STAMP.dump"
+
+      - name: retention 14 days
+        env:
+          SR: ${{ secrets.SUPABASE_SERVICE_KEY }}
+        run: |
+          set -euo pipefail
+          LIST=$(curl -sS -X POST "https://tcvebuguucllcapxmyjj.supabase.co/storage/v1/object/list/build-archive" \
+            -H "apikey: $SR" -H "Authorization: Bearer $SR" -H "Content-Type: application/json" \
+            -d '{"prefix":"","limit":200}')
+          SR="$SR" LIST="$LIST" python3 - <<'PY'
+import json, os, datetime, urllib.request
+rows = json.loads(os.environ['LIST'] or '[]')
+cut = datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(days=14)
+old = []
+for r in rows:
+    n = r.get('name') or ''
+    c = r.get('created_at')
+    if n.startswith('ghard-') and c:
+        try:
+            t = datetime.datetime.fromisoformat(c.replace('Z', '+00:00'))
+        except Exception:
+            continue
+        if t < cut:
+            old.append(n)
+print('old:', old)
+if old:
+    sr = os.environ['SR']
+    body = json.dumps({'prefixes': old}).encode()
+    req = urllib.request.Request(
+        'https://tcvebuguucllcapxmyjj.supabase.co/storage/v1/object/build-archive',
+        data=body, method='DELETE',
+        headers={'apikey': sr, 'Authorization': 'Bearer ' + sr, 'Content-Type': 'application/json'})
+    print('delete status', urllib.request.urlopen(req).status)
+PY
