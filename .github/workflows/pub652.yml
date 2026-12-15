@@ -1,0 +1,31 @@
+name: pub652
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  pub:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: fetch and verify
+        run: |
+          set -euo pipefail
+          B=https://tcvebuguucllcapxmyjj.supabase.co/storage/v1/object/public/site-build
+          SHA=d1ededfa58d15a1cb1027a5444448fb155e6a04f0c9e1c2a59c2056de73dad03
+          ok=0
+          for n in ghard.apk 1-ghard.apk 2-ghard.apk 15-ghard.apk 16-ghard.apk 17-ghard.apk; do
+            if curl -fsSL -o cand.apk "$B/$n"; then
+              got=$(sha256sum cand.apk | cut -d' ' -f1)
+              echo "$n $got"
+              if [ "$got" = "$SHA" ]; then mv cand.apk ghard.apk; ok=1; break; fi
+            fi
+          done
+          if [ "$ok" != "1" ]; then echo "no object matched"; exit 1; fi
+          printf 'Ghard Android package: 0.65.2 (86)\nSHA-256: %s\n' "$SHA" > release.txt
+      - name: commit
+        run: |
+          git config user.name ghard-release-bot
+          git config user.email ghard-release-bot@users.noreply.github.com
+          git add ghard.apk release.txt
+          git commit -m "release 0.65.2 (86)"
+          git push
