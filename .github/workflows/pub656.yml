@@ -1,0 +1,26 @@
+name: pub656
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  pub:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: fetch and verify
+        run: |
+          set -euo pipefail
+          U='https://tcvebuguucllcapxmyjj.supabase.co/storage/v1/object/public/site-build/1-ghard-0.65.6.apk'
+          SHA=1825cf67914d634816bb97031d6cdc149df7fd9ba84198ddefb18a498d5ff2af
+          curl -fsSL -o ghard.apk "$U"
+          got=$(sha256sum ghard.apk | cut -d' ' -f1)
+          echo "downloaded sha: $got"
+          if [ "$got" != "$SHA" ]; then echo "sha mismatch"; exit 1; fi
+          printf 'Ghard Android package: 0.65.6 (90)\nSHA-256: %s\n' "$SHA" > release.txt
+      - name: commit
+        run: |
+          git config user.name ghard-release-bot
+          git config user.email ghard-release-bot@users.noreply.github.com
+          git add ghard.apk release.txt
+          git commit -m "release 0.65.6 (90)"
+          git push
