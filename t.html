@@ -65,7 +65,7 @@
     hint.textContent = '';
     return;
   }
-  var link = base + 't/' + encodeURIComponent(id);
+  var link = base + 't.html?id=' + encodeURIComponent(id);
   open.href = link;
   hint.textContent = 'لو التطبيق مسطّب، اللينك بيفتحه لوحده على التغريدة. لو مفتحش، اضغط «افتح في التطبيق».';
 })();
