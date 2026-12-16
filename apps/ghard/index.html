@@ -195,7 +195,7 @@
   <div class="card notes" id="notesCard" hidden>
     <div class="notes-head">
       <h2 data-i18n="whatsNew">الجديد في النسخة</h2>
-      <span class="chip brand" data-version hidden></span>
+      <span class="chip brand" data-version="cfg" hidden></span>
     </div>
     <p data-note></p>
   </div>
@@ -303,16 +303,31 @@
     theme = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
   }
   var cfg = null;
+  var pkg = null; /* النسخة الفعلية من release.txt: هي التي تطابق الملف المعروض للتحميل */
+
+  function parseRelease(txt) {
+    var out = {};
+    var m = /package:\s*([0-9]+(?:\.[0-9]+)*)\s*\((\d+)\)/i.exec(txt || '');
+    if (m) { out.name = m[1]; out.code = m[2]; }
+    var d = /^\s*Date:\s*(\d{4}-\d{2}-\d{2})/im.exec(txt || '');
+    if (d) { out.date = d[1]; }
+    return out;
+  }
 
   function paintVersion() {
+    var pkgName = (pkg && pkg.name) || (cfg && cfg.latest_version_name);
+    var pkgCode = (pkg && pkg.name) ? pkg.code : (cfg && cfg.latest_version_code);
+    var cfgName = (cfg && cfg.latest_version_name) || pkgName;
+    var cfgCode = (cfg && cfg.latest_version_name) ? cfg.latest_version_code : pkgCode;
     var slots = document.querySelectorAll('[data-version]');
-    if (!cfg || !cfg.latest_version_name) {
-      for (var j = 0; j < slots.length; j++) slots[j].hidden = true;
-      return;
+    for (var i = 0; i < slots.length; i++) {
+      var fromCfg = slots[i].getAttribute('data-version') === 'cfg';
+      var name = fromCfg ? cfgName : pkgName;
+      var code = fromCfg ? cfgCode : pkgCode;
+      if (!name) { slots[i].hidden = true; continue; }
+      slots[i].textContent = I18N[lang].ver + name + (code ? ' (' + code + ')' : '');
+      slots[i].hidden = false;
     }
-    var text = I18N[lang].ver + cfg.latest_version_name +
-      (cfg.latest_version_code ? ' (' + cfg.latest_version_code + ')' : '');
-    for (var i = 0; i < slots.length; i++) { slots[i].textContent = text; slots[i].hidden = false; }
   }
 
   function paintNote() {
@@ -327,8 +342,12 @@
   function paintMeta() {
     var slot = document.querySelector('[data-meta]');
     if (!slot) return;
-    if (!cfg || !cfg.updated_at) { slot.hidden = true; return; }
-    var d = new Date(cfg.updated_at);
+    var d = null;
+    if (pkg && pkg.date) { d = new Date(pkg.date + 'T12:00:00'); }
+    if (!d || isNaN(d.getTime())) {
+      if (!cfg || !cfg.updated_at) { slot.hidden = true; return; }
+      d = new Date(cfg.updated_at);
+    }
     if (isNaN(d.getTime())) { slot.hidden = true; return; }
     var fmt;
     try {
@@ -407,6 +426,15 @@
   }
 
   applyLang();
+
+  /* النسخة الفعلية من release.txt (نفس أصل الصفحة، يُحدَّث مع كل إصدار) */
+  fetch('../../release.txt', { cache: 'no-store' }).then(function (r) {
+    if (!r.ok) throw new Error('no release.txt');
+    return r.text();
+  }).then(function (txt) {
+    var parsed = parseRelease(txt);
+    if (parsed.name) { pkg = parsed; paintVersion(); paintNote(); paintMeta(); }
+  }).catch(function () {});
 
   /* الإصدار والملاحظات من app_config (قراءة فقط) */
   fetch('https://tcvebuguucllcapxmyjj.supabase.co/rest/v1/app_config?id=eq.1&select=latest_version_code,latest_version_name,note,updated_at', {
