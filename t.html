@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تغريدة على غرد</title>
+<meta name="description" content="افتح التغريدة جوه تطبيق غرد.">
+<meta property="og:title" content="تغريدة على غرد">
+<meta property="og:description" content="افتح التغريدة جوه تطبيق غرد.">
+<meta property="og:image" content="https://modykopo-ui.github.io/ghard/assets/icon.png">
+<meta name="theme-color" content="#F1F3F4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#090E10" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/icon.png">
+<link rel="stylesheet" href="assets/fonts.css">
+<style>
+  :root{
+    --bg:#F1F3F4; --card:#FFFFFF; --ink:#0B1416; --muted:#5F7176; --line:rgba(11,20,22,.10);
+    --brand:#12B9A4; --brand-ink:#062421; --shadow:0 10px 30px rgba(11,20,22,.08);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#090E10; --card:#101A1C; --ink:#EAF4F2; --muted:#7E9199; --line:rgba(234,244,242,.12);
+           --brand:#3ECAB0; --brand-ink:#0B1113; --shadow:0 10px 30px rgba(0,0,0,.5); }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;
+       background:var(--bg);color:var(--ink);font-family:Cairo,system-ui,-apple-system,"Segoe UI",sans-serif}
+  .card{width:100%;max-width:420px;background:var(--card);border:1px solid var(--line);border-radius:24px;
+        box-shadow:var(--shadow);padding:28px 22px 22px;text-align:center}
+  .ico{width:64px;height:64px;border-radius:18px;display:block;margin:0 auto 14px}
+  h1{font-size:19px;margin:0 0 8px;font-weight:800}
+  p{font-size:13.5px;line-height:1.8;color:var(--muted);margin:0 0 18px}
+  a.btn{display:block;text-decoration:none;font-weight:800;font-size:15px;padding:13px 16px;border-radius:16px;margin-bottom:10px}
+  .primary{background:var(--brand);color:var(--brand-ink)}
+  .ghost{border:1px solid var(--line);color:var(--ink)}
+  .note{font-size:12px;color:var(--muted);margin:12px 0 0;line-height:1.7}
+  .site{display:inline-block;margin-top:14px;font-size:12.5px;color:var(--muted);text-decoration:none}
+</style>
+</head>
+<body>
+  <div class="card">
+    <img class="ico" src="assets/icon.png" alt="غرد">
+    <h1>تغريدة على غرد</h1>
+    <p id="msg">التغريدة بتتفتح جوه تطبيق غرد. اضغط الزرار وهتفتح على التغريدة نفسها.</p>
+    <a class="btn primary" id="open" href="./">افتح في التطبيق</a>
+    <a class="btn ghost" href="ghard.apk" download>حمّل التطبيق</a>
+    <div class="note" id="hint">لو التطبيق مسطّب، اللينك بيفتحه لوحده على التغريدة.</div>
+    <a class="site" href="./">الموقع الرسمي</a>
+  </div>
+<script>
+(function () {
+  var base = 'https://modykopo-ui.github.io/ghard/';
+  var id = '';
+  try { id = new URLSearchParams(location.search).get('id') || ''; } catch (e) { id = ''; }
+  if (!id) {
+    var m = /\/t\/([^\/?#]+)/.exec(location.pathname || '');
+    if (m) { try { id = decodeURIComponent(m[1]); } catch (e) { id = m[1]; } }
+  }
+  var open = document.getElementById('open');
+  var msg = document.getElementById('msg');
+  var hint = document.getElementById('hint');
+  if (!id) {
+    msg.textContent = 'اللينك ناقص رقم التغريدة.';
+    open.href = base;
+    open.textContent = 'افتح غرد';
+    hint.textContent = '';
+    return;
+  }
+  var link = base + 't/' + encodeURIComponent(id);
+  open.href = link;
+  hint.textContent = 'لو التطبيق مسطّب، اللينك بيفتحه لوحده على التغريدة. لو مفتحش، اضغط «افتح في التطبيق».';
+})();
+</script>
+</body>
+</html>
