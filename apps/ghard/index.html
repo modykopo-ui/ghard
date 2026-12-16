@@ -117,7 +117,15 @@
   .info h3 { margin: 1px 0 3px; font-size: 14px; font-weight: 700; }
   .info p { margin: 0; font-size: 12.5px; color: var(--muted); line-height: 1.7; }
 
-  .shots-head { display: flex; align-items: baseline; gap: 8px; margin: 22px 4px 10px; }
+  .shots-head { display: flex; align-items: center; gap: 8px; margin: 22px 4px 10px; }
+  .shots-head .grow { flex: 1 1 auto; }
+  .seg { display: inline-flex; gap: 2px; padding: 3px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--line); }
+  .seg button {
+    font: inherit; font-size: 12px; font-weight: 600; line-height: 1; padding: 6px 12px;
+    border-radius: 999px; border: 0; background: transparent; color: var(--muted); cursor: pointer;
+  }
+  .seg button[aria-pressed="true"] { background: var(--brand-soft); color: var(--brand); font-weight: 700; }
+  .seg button:focus-visible { outline: 3px solid var(--brand-soft); outline-offset: 1px; }
   .shots-head h2 { margin: 0; font-size: 15px; font-weight: 700; }
   .shots {
     display: flex; gap: 14px; margin: 0 -18px; padding: 2px 18px 8px;
@@ -174,6 +182,16 @@
     <p class="meta" data-meta hidden></p>
   </div>
 
+  <div class="card info">
+    <span class="ic">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="6.5" width="12" height="12" rx="3"/><path d="M8.5 3.5h9a3 3 0 0 1 3 3v9"/></svg>
+    </span>
+    <div>
+      <h3 data-i18n="glassTitle">واجهة زجاجية كاملة</h3>
+      <p data-i18n="glassBody">من النسخة 0.65.7 صارت واجهة غرد زجاجًا كاملًا في الوضعين الفاتح والغامق: الفيد، والحساب، والكتابة، والإشعارات، والرسائل.</p>
+    </div>
+  </div>
+
   <div class="card notes" id="notesCard" hidden>
     <div class="notes-head">
       <h2 data-i18n="whatsNew">الجديد في النسخة</h2>
@@ -192,14 +210,20 @@
     </div>
   </div>
 
-  <div class="shots-head"><h2 data-i18n="shots">لقطات من التطبيق</h2></div>
+  <div class="shots-head">
+    <h2 data-i18n="shots">لقطات من التطبيق</h2>
+    <span class="grow"></span>
+    <div class="seg" role="group" aria-label="لون اللقطات" data-i18n-aria="segAria">
+      <button type="button" data-shot-theme="light" aria-pressed="true" data-i18n="light">فاتح</button>
+      <button type="button" data-shot-theme="dark" aria-pressed="false" data-i18n="dark">غامق</button>
+    </div>
+  </div>
   <div class="shots">
-    <div class="phone"><img src="https://tcvebuguucllcapxmyjj.supabase.co/storage/v1/object/public/site-build/9-site-651-01-home-light.png" alt="لقطة من شاشة التغريدات في غرد" width="1170" height="2532" fetchpriority="high"><div class="cap" data-i18n="cap1">الفيد</div></div>
-    <div class="phone"><img src="https://tcvebuguucllcapxmyjj.supabase.co/storage/v1/object/public/site-build/10-site-651-02-profile-light.png" alt="لقطة من صفحة الحساب في غرد" width="1170" height="2532"><div class="cap" data-i18n="cap2">الحساب</div></div>
-    <div class="phone"><img src="https://tcvebuguucllcapxmyjj.supabase.co/storage/v1/object/public/site-build/4-site-651-03-search-light.png" alt="لقطة من البحث في غرد" width="1170" height="2532"><div class="cap" data-i18n="cap3">البحث</div></div>
-    <div class="phone"><img src="https://tcvebuguucllcapxmyjj.supabase.co/storage/v1/object/public/site-build/11-site-651-04-messages-light.png" alt="لقطة من الرسائل في غرد" width="1170" height="2532"><div class="cap" data-i18n="cap4">الرسائل</div></div>
-    <div class="phone"><img src="https://tcvebuguucllcapxmyjj.supabase.co/storage/v1/object/public/site-build/12-site-651-05-compose-light.png" alt="لقطة من شاشة النشر في غرد" width="1170" height="2532"><div class="cap" data-i18n="cap5">النشر</div></div>
-    <div class="phone"><img src="https://tcvebuguucllcapxmyjj.supabase.co/storage/v1/object/public/site-build/7-site-651-06-home-dark.png" alt="لقطة من الوضع الغامق في غرد" width="1170" height="2532"><div class="cap" data-i18n="cap6">الوضع الغامق</div></div>
+    <div class="phone"><img data-light="../../assets/shots-0657/feed-light.webp" data-dark="../../assets/shots-0657/feed-dark.webp" src="../../assets/shots-0657/feed-light.webp" alt="لقطة من الفيد في غرد" width="780" height="1688"><div class="cap" data-i18n="cap1">الفيد</div></div>
+    <div class="phone"><img data-light="../../assets/shots-0657/profile-light.webp" data-dark="../../assets/shots-0657/profile-dark.webp" src="../../assets/shots-0657/profile-light.webp" alt="لقطة من صفحة الحساب في غرد" width="780" height="1688" loading="lazy"><div class="cap" data-i18n="cap2">الحساب</div></div>
+    <div class="phone"><img data-light="../../assets/shots-0657/compose-light.webp" data-dark="../../assets/shots-0657/compose-dark.webp" src="../../assets/shots-0657/compose-light.webp" alt="لقطة من شاشة النشر في غرد" width="780" height="1688" loading="lazy"><div class="cap" data-i18n="cap3">النشر</div></div>
+    <div class="phone"><img data-light="../../assets/shots-0657/notif-light.webp" data-dark="../../assets/shots-0657/notif-dark.webp" src="../../assets/shots-0657/notif-light.webp" alt="لقطة من الإشعارات في غرد" width="780" height="1688" loading="lazy"><div class="cap" data-i18n="cap4">الإشعارات</div></div>
+    <div class="phone"><img data-light="../../assets/shots-0657/msg-light.webp" data-dark="../../assets/shots-0657/msg-dark.webp" src="../../assets/shots-0657/msg-light.webp" alt="لقطة من الرسائل في غرد" width="780" height="1688" loading="lazy"><div class="cap" data-i18n="cap5">الرسائل</div></div>
   </div>
 
   <footer>
@@ -223,7 +247,11 @@
       autoTitle: 'التحديث التلقائي',
       autoBody: 'بعد تثبيت التطبيق مرة واحدة، يصلك كل تحديث جديد تلقائيًا دون إعادة تثبيت.',
       shots: 'لقطات من التطبيق',
-      cap1: 'الفيد', cap2: 'الحساب', cap3: 'البحث', cap4: 'الرسائل', cap5: 'النشر', cap6: 'الوضع الغامق',
+      segAria: 'لون اللقطات',
+      light: 'فاتح', dark: 'غامق',
+      glassTitle: 'واجهة زجاجية كاملة',
+      glassBody: 'من النسخة 0.65.7 صارت واجهة غرد زجاجًا كاملًا في الوضعين الفاتح والغامق: الفيد، والحساب، والكتابة، والإشعارات، والرسائل.',
+      cap1: 'الفيد', cap2: 'الحساب', cap3: 'النشر', cap4: 'الإشعارات', cap5: 'الرسائل',
       foot: 'غرد · تطبيق تغريدات عربي',
       rel: 'ملف الإصدار',
       lang: 'English',
@@ -243,7 +271,11 @@
       autoTitle: 'Automatic updates',
       autoBody: 'Install once, and every new version arrives in the app without reinstalling.',
       shots: 'Screens from the app',
-      cap1: 'Feed', cap2: 'Profile', cap3: 'Search', cap4: 'Messages', cap5: 'Compose', cap6: 'Dark mode',
+      segAria: 'Screenshot colour',
+      light: 'Light', dark: 'Dark',
+      glassTitle: 'Full glass interface',
+      glassBody: 'Since 0.65.7 Ghard is glass all the way through, in light and dark: feed, profile, compose, notifications and messages.',
+      cap1: 'Feed', cap2: 'Profile', cap3: 'Compose', cap4: 'Notifications', cap5: 'Messages',
       foot: 'Ghard · an Arabic micro-blogging app',
       rel: 'Release file',
       lang: 'العربية',
@@ -260,6 +292,7 @@
   var themeBtn = document.getElementById('themeBtn');
   var themeIcon = document.getElementById('themeIcon');
   var notesCard = document.getElementById('notesCard');
+  var shotTheme = null;
 
   function store(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
   function read(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
@@ -313,6 +346,11 @@
     html.lang = d.code;
     html.dir = d.dir;
     document.title = d.title;
+    var arias = document.querySelectorAll('[data-i18n-aria]');
+    for (var a = 0; a < arias.length; a++) {
+      var ak = arias[a].getAttribute('data-i18n-aria');
+      if (d[ak] !== undefined) arias[a].setAttribute('aria-label', d[ak]);
+    }
     var els = document.querySelectorAll('[data-i18n]');
     for (var i = 0; i < els.length; i++) {
       var k = els[i].getAttribute('data-i18n');
@@ -325,8 +363,22 @@
     paintMeta();
   }
 
+  function paintShots() {
+    var t = shotTheme || theme;
+    var imgs = document.querySelectorAll('.shots img[data-light]');
+    for (var i = 0; i < imgs.length; i++) {
+      var want = imgs[i].getAttribute('data-' + t);
+      if (want && imgs[i].getAttribute('src') !== want) imgs[i].setAttribute('src', want);
+    }
+    var btns = document.querySelectorAll('[data-shot-theme]');
+    for (var b = 0; b < btns.length; b++) {
+      btns[b].setAttribute('aria-pressed', btns[b].getAttribute('data-shot-theme') === t ? 'true' : 'false');
+    }
+  }
+
   function applyTheme() {
     html.setAttribute('data-theme', theme);
+    paintShots();
     var d = I18N[lang];
     themeBtn.setAttribute('aria-label', theme === 'dark' ? d.toLight : d.toDark);
     themeIcon.innerHTML = theme === 'dark'
@@ -337,6 +389,7 @@
   themeBtn.addEventListener('click', function () {
     theme = theme === 'dark' ? 'light' : 'dark';
     store('ghard_site_theme', theme);
+    shotTheme = null;
     applyTheme();
   });
   langBtn.addEventListener('click', function () {
@@ -344,6 +397,14 @@
     store('ghard_site_lang', lang);
     applyLang();
   });
+
+  var segBtns = document.querySelectorAll('[data-shot-theme]');
+  for (var sb = 0; sb < segBtns.length; sb++) {
+    segBtns[sb].addEventListener('click', function () {
+      shotTheme = this.getAttribute('data-shot-theme');
+      paintShots();
+    });
+  }
 
   applyLang();
 
