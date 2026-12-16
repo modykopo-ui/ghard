@@ -1,4 +1,4 @@
 Ghard Android package: 0.66.2 (96)
 SHA-256: 82d556e07e1c687cfe54db12c96c4c0476da32457fc39af5132d7b7ba2144584
 Date: 2026-12-16
-Note: signed with a new key, CN=Ghard Preview. Android will not install this build over an older Ghard version. Uninstall the old one first, then install this.
+Note: 0.66.2 (96). Signed with CN=Ghard Preview. Updates install over any 0.65.7 or newer build; versions older than 0.65.7 need a one-time uninstall.
