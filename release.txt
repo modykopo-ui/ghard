@@ -1,4 +1,4 @@
-Ghard Android package: 0.66.2 (96)
-SHA-256: 82d556e07e1c687cfe54db12c96c4c0476da32457fc39af5132d7b7ba2144584
-Date: 2026-12-16
-Note: 0.66.2 (96). Signed with CN=Ghard Preview. Updates install over any 0.65.7 or newer build; versions older than 0.65.7 need a one-time uninstall.
+Ghard Android package: 0.66.5 (99)
+SHA-256: 000c4b3e7eb9b6ef4d9f8413e7a7ce0c21c0a11ddf5dbb972e8f69c9249e17b6
+Date: 2026-12-17
+Note: 0.66.5 (99). Signed with CN=Ghard Preview. Updates install over any 0.65.7 or newer build; versions older than 0.65.7 need a one-time uninstall.
