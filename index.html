@@ -1,102 +1,258 @@
-<!doctype html><html dir="rtl" lang="ar"><head><meta charset="utf-8">
+<!doctype html>
+<html dir="rtl" lang="ar" data-theme="dark">
+<head>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Arkan.inc — شركة تطوير تطبيقات</title>
+<meta name="description" content="أركان شركة مصرية صغيرة بنبني تطبيقات موبايل من الصفر. نبني تطبيقات تعاصر الماضي والحاضر والمستقبل.">
+<meta name="theme-color" content="#f2f3f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#08070a" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/icon.png" type="image/png">
 <link rel="stylesheet" href="assets/fonts.css">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-html,body{min-height:100%}
-body{font-family:var(--font-cairo);color:#fff;
-background:linear-gradient(168deg,#ff3b46 0%,#e0121f 26%,#a80c1a 58%,#5c0510 100%);
-background-attachment:fixed}
-body::before{content:"";position:fixed;inset:0;z-index:-1;
-background:radial-gradient(900px 620px at 80% 6%,rgba(255,255,255,.26),transparent 60%),
-radial-gradient(700px 520px at 10% 46%,rgba(255,150,160,.20),transparent 62%),
-radial-gradient(800px 600px at 50% 96%,rgba(255,90,100,.18),transparent 62%)}
-.wrap{max-width:1250px;margin:0 auto;padding:0 52px}
-.glass{background:rgba(255,255,255,.17);border:1px solid rgba(255,255,255,.34);
-backdrop-filter:blur(26px);-webkit-backdrop-filter:blur(26px);box-shadow:0 30px 70px -30px rgba(60,0,8,.6)}
-nav{display:flex;justify-content:space-between;align-items:center;padding:26px 0}
-.brand{direction:ltr;font-weight:700;font-size:26px;letter-spacing:-.6px;color:#fff;text-shadow:0 2px 20px rgba(0,0,0,.2)}
-.links{display:flex;gap:10px;font-size:14px}
-.links a{color:#fff;text-decoration:none;padding:10px 19px;border-radius:999px;
-background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.26);backdrop-filter:blur(14px)}
-.links a:hover{background:rgba(255,255,255,.24)}
-.hero{padding:60px 0 56px;text-align:center}
-.pill{display:inline-block;font-size:12px;padding:8px 18px;border-radius:999px;
-background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);backdrop-filter:blur(14px);margin-bottom:24px}
-.hero h1{font-size:74px;line-height:1.12;font-weight:700;letter-spacing:-2.8px;text-shadow:0 10px 50px rgba(80,0,10,.35)}
-.hero p{margin:20px auto 0;max-width:620px;font-size:18px;line-height:1.95;color:rgba(255,255,255,.88)}
-.btns{display:flex;gap:14px;justify-content:center;margin-top:32px;flex-wrap:wrap}
-.btn{padding:16px 36px;border-radius:18px;font-size:16px;font-weight:700;border:none;font-family:inherit;text-decoration:none;display:inline-block}
-.p{background:#fff;color:#c00d1a;box-shadow:0 22px 50px -18px rgba(0,0,0,.5)}
-.g{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.36);backdrop-filter:blur(16px)}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;padding:8px 0 8px}
-.card{border-radius:26px;padding:26px;min-height:250px;display:flex;flex-direction:column;justify-content:space-between;text-decoration:none;color:#fff}
-.ic{width:54px;height:54px;border-radius:17px;display:flex;align-items:center;justify-content:center;font-size:26px;flex:none;background:rgba(255,255,255,.92);color:#d2101f;box-shadow:0 10px 26px -10px rgba(0,0,0,.4)}
-.card h3{font-size:22px;margin-top:16px}
-.by{display:block;direction:ltr;text-align:right;font-size:11px;letter-spacing:.3px;color:rgba(255,255,255,.72);margin-top:4px}
-.ic svg{width:27px;height:27px;display:block}
-.card p{font-size:14px;line-height:1.9;color:rgba(255,255,255,.85);margin-top:8px}
-.tag{align-self:flex-start;font-size:12px;padding:7px 15px;border-radius:999px;margin-top:16px;
-background:rgba(255,255,255,.95);color:#c00d1a;font-weight:700}
-.dim{opacity:.74}
-.sec{padding:56px 0}
-.sec-h{display:flex;align-items:baseline;gap:14px;margin-bottom:22px}
-.sec-h h2{font-size:30px;font-weight:700;letter-spacing:-.5px}
-.sec-h span{font-size:12px;letter-spacing:2px;color:rgba(255,255,255,.62);direction:ltr}
-.about{display:grid;grid-template-columns:1.4fr 1fr;gap:18px}
-.about .txt{border-radius:26px;padding:36px}
-.about .txt p{font-size:16px;line-height:2.05;color:rgba(255,255,255,.9)}
-.about .txt p+p{margin-top:16px}
-.stats{border-radius:26px;padding:30px;display:flex;flex-direction:column;justify-content:space-between;gap:16px}
-.stat{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:14px;border-bottom:1px solid rgba(255,255,255,.22)}
-.stat:last-child{border-bottom:none;padding-bottom:0}
-.stat b{font-size:32px;direction:ltr;letter-spacing:-1px}
-.stat span{font-size:13px;color:rgba(255,255,255,.78)}
-.contact{border-radius:26px;padding:38px;display:flex;justify-content:space-between;align-items:center;gap:26px;flex-wrap:wrap}
-.contact h2{font-size:28px;font-weight:700;letter-spacing:-.5px}
-.contact p{font-size:15px;color:rgba(255,255,255,.85);margin-top:8px}
-footer{display:flex;justify-content:space-between;align-items:center;padding:30px 0 40px;font-size:13px;color:rgba(255,255,255,.75);border-top:1px solid rgba(255,255,255,.22)}
-footer b{direction:ltr;color:#fff}
-footer .fl{display:flex;gap:18px}
-footer a{color:rgba(255,255,255,.85);text-decoration:none}
-@media(max-width:900px){
- .wrap{padding:0 22px}
- .hero h1{font-size:42px;letter-spacing:-1.5px}
- .grid,.about{grid-template-columns:1fr}
- .links{display:none}
- .hero{padding:34px 0 34px}
- .sec{padding:34px 0}
+:root{
+  --bg:#f2f3f5; --bg2:#e9eaee;
+  --card:rgba(255,255,255,.9); --card2:#ffffff;
+  --line:rgba(16,12,14,.09); --line2:rgba(16,12,14,.16);
+  --ink:#15100f; --ink2:#5c5350; --ink3:#928a87;
+  --red:#c30d20; --red2:#8d0715; --glow:rgba(255,90,105,.20);
 }
-</style></head><body><div class="wrap">
-<nav><div class="brand">Arkan.inc</div>
-<div class="links"><a href="#apps">التطبيقات</a><a href="#about">من نحن</a><a href="#contact">تواصل</a></div></nav>
+html[data-theme="dark"]{
+  --bg:#08070a; --bg2:#0e0a0d;
+  --card:rgba(255,255,255,.045); --card2:rgba(255,255,255,.075);
+  --line:rgba(255,255,255,.09); --line2:rgba(255,255,255,.16);
+  --ink:#f4eef0; --ink2:rgba(244,238,240,.66); --ink3:rgba(244,238,240,.42);
+  --red:#ff3b4e; --red2:#c30d20; --glow:rgba(255,59,78,.30);
+}
+body{
+  font-family:var(--font-cairo); background:var(--bg); color:var(--ink);
+  -webkit-font-smoothing:antialiased; overflow-x:hidden; min-height:100vh;
+  background-image:
+    radial-gradient(760px 540px at 74% -10%, var(--glow), transparent 64%),
+    radial-gradient(560px 440px at 12% 6%, rgba(120,20,40,.16), transparent 66%),
+    linear-gradient(180deg, var(--bg2), var(--bg) 58%);
+  background-attachment:fixed;
+}
+.wrap{max-width:1200px;margin:0 auto;padding:0 40px}
+a{color:inherit;text-decoration:none}
+.lbl{font-size:10.5px;letter-spacing:2px;color:var(--ink3);direction:ltr;font-weight:600}
 
-<section class="hero"><div class="pill">شركة تطوير تطبيقات</div>
-<h1>نبني تطبيقات<br>تعاصر الماضي<br>والحاضر والمستقبل</h1>
-<p>أركان شركة تطوير برمجيات وتطبيقات. بنصمم ونبرمج ونطلّع تطبيقات ناس بتستخدمها كل يوم.</p>
-<div class="btns"><a class="btn p" href="#apps">شوف التطبيقات</a><a class="btn g" href="#contact">تواصل معنا</a></div></section>
+nav{position:sticky;top:0;z-index:30;
+  backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%);
+  background:linear-gradient(180deg,color-mix(in srgb,var(--bg) 84%,transparent),color-mix(in srgb,var(--bg) 42%,transparent));
+  border-bottom:1px solid var(--line)}
+nav .in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 0}
+.brand{font-size:19px;font-weight:700;letter-spacing:-.5px;direction:ltr;
+  background:linear-gradient(90deg,var(--ink),var(--red));-webkit-background-clip:text;background-clip:text;color:transparent}
+.links{display:flex;gap:26px;font-size:14px;font-weight:600;color:var(--ink2)}
+.links a:hover{color:var(--ink)}
+.navbtns{display:flex;align-items:center;gap:10px}
+.iconbtn{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:999px;
+  border:1px solid var(--line2);background:var(--card);color:var(--ink);cursor:pointer;
+  backdrop-filter:blur(12px);transition:transform .25s,border-color .25s}
+.iconbtn:hover{transform:translateY(-1px);border-color:var(--red)}
+.iconbtn svg{width:17px;height:17px}
+.cta{font-size:13px;font-weight:700;padding:11px 20px;border-radius:999px;color:#fff;
+  background:linear-gradient(180deg,var(--red),var(--red2));
+  box-shadow:0 12px 32px -12px rgba(255,59,78,.7);transition:transform .3s}
+.cta:hover{transform:translateY(-2px)}
 
-<section id="apps" class="sec"><div class="sec-h"><h2>تطبيقاتنا</h2><span>ARKAN.INC / 2026</span></div>
-<div class="grid">
-<a class="card glass dim"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.3 14.6A8.6 8.6 0 1 1 9.4 3.7a6.9 6.9 0 0 0 10.9 10.9Z"/><path d="M17.6 3.4l.75 1.7 1.7.75-1.7.75-.75 1.7-.75-1.7-1.7-.75 1.7-.75z"/></svg></div><div><h3>أركان</h3><span class="by">Arkan.inc</span><p>مواقيت الصلاة والقرآن الكريم والقبلة والأدعية والسنن والتسبيح.</p></div><span class="tag">قريبًا</span></a>
-<a class="card glass" href="apps/ghard/"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.4 3.6C11.6 3.6 6.6 8.6 6.6 16.2v3.8"/><path d="M20.4 3.6c0 8.6-5 13.6-12.6 13.6"/><path d="M7.2 16.2 3.4 20"/></svg></div><div><h3>غرد</h3><span class="by">Arkan.inc</span><p>تطبيق تواصل اجتماعي، تغريدات ورسايل وبروفايل.</p></div><span class="tag">متاح الآن</span></a>
-<a class="card glass dim"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.6A2.6 2.6 0 0 1 6.6 3H11v16.4H6.6A2.6 2.6 0 0 0 4 22Z"/><path d="M20 5.6A2.6 2.6 0 0 0 17.4 3H13v16.4h4.4A2.6 2.6 0 0 1 20 22Z"/></svg></div><div><h3>حكايات</h3><span class="by">Arkan.inc</span><p>قصص مصورة تتقرا صفحة صفحة.</p></div><span class="tag">قريبًا</span></a>
-</div></section>
+.hero{display:grid;grid-template-columns:1.06fr .94fr;gap:52px;align-items:center;padding:84px 0 76px}
+.badge{display:inline-flex;align-items:center;gap:9px;font-size:12px;font-weight:600;color:var(--ink2);
+  border:1px solid var(--line2);border-radius:999px;padding:8px 16px;background:var(--card)}
+.badge i{width:6px;height:6px;border-radius:50%;background:var(--red);box-shadow:0 0 12px var(--red);font-style:normal}
+h1{margin-top:24px;font-size:clamp(42px,5.6vw,78px);line-height:1.03;font-weight:700;letter-spacing:-3px}
+h1 span{background:linear-gradient(100deg,var(--red),#ff9aa3 55%,var(--red2));
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{margin-top:24px;font-size:17px;line-height:1.95;color:var(--ink2);max-width:50ch}
+.btns{display:flex;gap:12px;margin-top:34px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;border-radius:15px;padding:15px 28px;font-size:15px;font-weight:700;
+  transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.btn.p{color:#fff;background:linear-gradient(180deg,var(--red),var(--red2));
+  box-shadow:0 18px 44px -16px rgba(255,59,78,.75)}
+.btn.g{border:1px solid var(--line2);color:var(--ink);background:var(--card)}
+.btn:hover{transform:translateY(-2px)}
 
-<section id="about" class="sec"><div class="sec-h"><h2>من نحن</h2><span>ABOUT</span></div>
-<div class="about">
-<div class="txt glass"><p>أركان شركة مصرية صغيرة بنبني تطبيقات موبايل من الصفر: الفكرة، والتصميم، والكود، لحد ما التطبيق يبقى في إيد الناس.</p>
-<p>بنشتغل على تطبيقات بسيطة وواضحة، كل واحدة معمولة عشان تخدم حاجة واحدة وتعملها صح.</p></div>
-<div class="stats glass"><div class="stat"><b>03</b><span>تطبيقات</span></div><div class="stat"><b>01</b><span>متاح الآن</span></div><div class="stat"><b>02</b><span>قريبًا</span></div></div>
-</div></section>
+.stack{position:relative;height:520px}
+.stack .ph{position:absolute;border-radius:34px;overflow:hidden;border:1px solid var(--line2);
+  box-shadow:0 50px 110px -40px rgba(0,0,0,.85),0 0 0 8px rgba(255,255,255,.03);
+  animation:float 9s ease-in-out infinite}
+.stack .ph img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.stack .p1{width:236px;height:472px;inset-inline-start:6%;top:18px;z-index:2}
+.stack .p2{width:194px;height:388px;inset-inline-start:57%;top:112px;z-index:1;animation-delay:-4.5s;opacity:.94}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@media (prefers-reduced-motion: reduce){.stack .ph{animation:none}}
 
-<section id="contact" class="sec"><div class="contact glass">
-<div><h2>عندك فكرة أو سؤال؟</h2><p>ابعتلنا وهنرد عليك في أقرب وقت.</p></div>
-<a class="btn p" href="mailto:modykopo@gmail.com">تواصل معنا</a>
-</div></section>
+.sec{padding:62px 0 20px}
+.sec-h{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:24px}
+.sec-h h2{font-size:30px;font-weight:700;letter-spacing:-1.2px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{position:relative;border:1px solid var(--line);border-radius:24px;padding:26px;
+  background:linear-gradient(180deg,var(--card2),var(--card));
+  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  box-shadow:0 30px 70px -44px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.06);
+  transition:transform .4s cubic-bezier(.2,.8,.2,1),border-color .4s;overflow:hidden;display:block}
+.card:hover{transform:translateY(-4px);border-color:var(--line2)}
+.card .glow{position:absolute;inset:-40% -30% auto auto;width:220px;height:220px;border-radius:50%;
+  background:radial-gradient(circle,var(--glow),transparent 65%);filter:blur(10px);pointer-events:none}
+.card .top{display:flex;align-items:center;gap:12px}
+.card .top img{width:42px;height:42px;border-radius:12px;background:#fff;object-fit:cover}
+.card .top h3{font-size:19px;font-weight:700;letter-spacing:-.5px}
+.card .d{margin-top:14px;font-size:13.5px;line-height:1.9;color:var(--ink2);min-height:76px}
+.card .shot{margin-top:18px;border-radius:14px;overflow:hidden;border:1px solid var(--line);height:200px;position:relative}
+.card .shot img{width:100%;height:100%;object-fit:cover;object-position:top}
+.card .shot::after{content:"";position:absolute;inset:auto 0 0 0;height:64px;
+  background:linear-gradient(180deg,transparent,var(--bg2));pointer-events:none;opacity:.9}
+.card .shot.empty{display:flex;align-items:center;justify-content:center;color:var(--ink3);
+  font-size:11.5px;
+  background:repeating-linear-gradient(135deg,transparent,transparent 8px,rgba(127,127,127,.06) 8px,rgba(127,127,127,.06) 16px)}
+.card .foot{display:flex;align-items:center;justify-content:space-between;margin-top:18px}
+.st{font-size:11px;font-weight:600;padding:5px 11px;border-radius:999px;border:1px solid var(--line2);color:var(--ink2)}
+.st.live{color:#fff;background:linear-gradient(180deg,var(--red),var(--red2));border-color:transparent}
+.card .arrow{font-size:16px;color:var(--ink3)}
+.card .shot.empty span{font-size:28px;font-weight:700;letter-spacing:-1px;opacity:.2}
 
-<footer><span>© ٢٠٢٦ — كل الحقوق محفوظة</span>
-<div class="fl"><a href="apps/ghard/">غرد</a><a href="#apps">التطبيقات</a></div>
-<b>Arkan.inc</b></footer>
-</div></body></html>
+.about{margin-top:64px;border-top:1px solid var(--line);padding:64px 0;display:grid;
+  grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.about .big{font-size:clamp(23px,2.5vw,33px);line-height:1.5;font-weight:700;letter-spacing:-1.2px}
+.about .big b{color:var(--red);font-weight:700}
+.about p{margin-top:20px;font-size:15px;line-height:2.05;color:var(--ink2);max-width:52ch}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.num{border:1px solid var(--line);border-radius:18px;padding:22px 18px;background:var(--card);
+  text-align:center;backdrop-filter:blur(12px)}
+.num b{display:block;font-size:32px;font-weight:700;letter-spacing:-1.4px;direction:ltr}
+.num span{font-size:12px;color:var(--ink2)}
+
+.contact{margin:16px 0 66px;border:1px solid var(--line);border-radius:28px;padding:44px;
+  background:linear-gradient(120deg,var(--glow),transparent 60%),var(--card);
+  display:flex;align-items:center;justify-content:space-between;gap:30px;flex-wrap:wrap;
+  backdrop-filter:blur(18px)}
+.contact h2{font-size:clamp(23px,2.7vw,33px);font-weight:700;letter-spacing:-1.2px}
+.contact p{margin-top:8px;font-size:14px;color:var(--ink2)}
+
+footer{border-top:1px solid var(--line);padding:44px 0 40px}
+.f-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:36px}
+.f-grid .brand{font-size:17px}
+.f-grid .ab{margin-top:10px;font-size:13px;line-height:1.95;color:var(--ink2);max-width:32ch}
+.f-col{display:flex;flex-direction:column;gap:9px;font-size:13.5px;color:var(--ink2)}
+.f-col a:hover{color:var(--ink)}
+.copy{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);
+  display:flex;justify-content:space-between;font-size:11.5px;color:var(--ink3);flex-wrap:wrap;gap:10px}
+
+@media(max-width:1000px){
+  .wrap{padding:0 20px}
+  .hero{grid-template-columns:1fr;gap:38px;padding:52px 0 36px}
+  .stack{height:auto;display:flex;gap:14px;justify-content:center;align-items:flex-start;padding:6px 0 4px}
+  .stack .ph{position:static;animation:none;transform:none}
+  .stack .p1{width:158px;height:316px}
+  .stack .p2{width:124px;height:248px;margin-top:26px}
+  .cards{grid-template-columns:1fr}
+  .about{grid-template-columns:1fr;gap:32px}
+  .links{display:none}
+  .f-grid{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+<nav><div class="wrap in">
+  <div class="brand">Arkan.inc</div>
+  <div class="links"><a href="#apps">التطبيقات</a><a href="#about">من نحن</a><a href="#contact">تواصل</a></div>
+  <div class="navbtns">
+    <button class="iconbtn" id="themeBtn" type="button" aria-label="تبديل المظهر">
+      <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.6 12h2.2M19.2 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
+    </button>
+    <a class="cta" href="#apps">شوف التطبيقات</a>
+  </div>
+</div></nav>
+
+<div class="wrap">
+  <section class="hero">
+    <div>
+      <div class="badge"><i></i>شركة تطوير تطبيقات — القاهرة</div>
+      <h1>نبني تطبيقات<br>تعاصر الماضي<br><span>والحاضر والمستقبل</span></h1>
+      <p>أركان شركة مصرية صغيرة بنبني تطبيقات موبايل من الصفر: الفكرة، والتصميم، والكود، لحد ما التطبيق يبقى في إيد الناس.</p>
+      <div class="btns">
+        <a class="btn p" href="#apps">شوف التطبيقات</a>
+        <a class="btn g" href="#contact">تواصل معنا</a>
+      </div>
+    </div>
+    <div class="stack">
+      <div class="ph p1"><img src="assets/shots-0657/feed-light.webp" alt="لقطة من تطبيق غرد" width="780" height="1688"></div>
+      <div class="ph p2"><img src="assets/shots-0657/profile-dark.webp" alt="لقطة من حساب غرد" width="780" height="1688" loading="lazy"></div>
+    </div>
+  </section>
+
+  <section id="apps" class="sec">
+    <div class="sec-h"><h2>تطبيقاتنا</h2><span class="lbl">03 APPS · 2026</span></div>
+    <div class="cards">
+      <a class="card" href="apps/ghard/">
+        <div class="glow"></div>
+        <div class="top"><img src="assets/icon.png" alt="أيقونة غرد"><h3>غرد</h3></div>
+        <div class="d">تطبيق تغريدات عربي، غرّد في ٢٠٠ حرف. واجهة زجاجية كاملة تتبع الوضع الفاتح والغامق.</div>
+        <div class="shot"><img src="assets/shots-0657/feed-light.webp" alt="لقطة من غرد" width="780" height="1688" loading="lazy"></div>
+        <div class="foot"><span class="st live">متاح الآن</span><span class="arrow">←</span></div>
+      </a>
+      <a class="card" href="#apps">
+        <div class="glow"></div>
+        <div class="top"><h3 style="margin-inline-start:0">حكايات</h3></div>
+        <div class="d">قصص مصورة تتقرا صفحة صفحة، وروايات بأجزاء وأبطال. عربي فصيح، وواجهة ليلية هادية.</div>
+        <div class="shot empty"><span>قريبًا</span></div>
+        <div class="foot"><span class="st">قريبًا</span><span class="arrow">←</span></div>
+      </a>
+      <a class="card" href="#apps">
+        <div class="glow"></div>
+        <div class="top"><h3 style="margin-inline-start:0">أركان</h3></div>
+        <div class="d">مواقيت الصلاة والقرآن الكريم والقبلة والأدعية والسنن والتسبيح، في تطبيق واحد هادي.</div>
+        <div class="shot empty"><span>قريبًا</span></div>
+        <div class="foot"><span class="st">قريبًا</span><span class="arrow">←</span></div>
+      </a>
+    </div>
+  </section>
+
+  <section id="about" class="about">
+    <div>
+      <div class="big">«نبني تطبيقات <b>تعاصر الماضي والحاضر والمستقبل</b>.»</div>
+      <p>أركان شركة مصرية صغيرة بنبني تطبيقات موبايل من الصفر: الفكرة، والتصميم، والكود، لحد ما التطبيق يبقى في إيد الناس. بنشتغل على تطبيقات بسيطة وواضحة، كل واحدة معمولة عشان تخدم حاجة واحدة وتعملها صح.</p>
+    </div>
+    <div class="nums">
+      <div class="num"><b>03</b><span>تطبيقات</span></div>
+      <div class="num"><b>01</b><span>متاح الآن</span></div>
+      <div class="num"><b>02</b><span>قريبًا</span></div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div><h2>عندك فكرة أو سؤال؟</h2><p>ابعتلنا وهنرد عليك في أقرب وقت.</p></div>
+    <a class="btn p" href="mailto:modykopo@gmail.com">تواصل معنا</a>
+  </section>
+
+  <footer>
+    <div class="f-grid">
+      <div><div class="brand">Arkan.inc</div>
+        <div class="ab">شركة تطوير تطبيقات مصرية. بنبني تطبيقات تعاصر الماضي والحاضر والمستقبل.</div></div>
+      <div class="f-col"><span class="lbl">APPS</span><a href="apps/ghard/">غرد</a><a href="#apps">حكايات</a><a href="#apps">أركان</a></div>
+      <div class="f-col"><span class="lbl">COMPANY</span><a href="#about">من نحن</a><a href="#contact">تواصل</a><a href="mailto:modykopo@gmail.com">modykopo@gmail.com</a></div>
+    </div>
+    <div class="copy"><span>© ٢٠٢٦ — كل الحقوق محفوظة</span><span>CAIRO, EGYPT</span></div>
+  </footer>
+</div>
+
+<script>
+(function(){
+  var root=document.documentElement, btn=document.getElementById('themeBtn'), icon=document.getElementById('themeIcon');
+  var sun='<circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.6 12h2.2M19.2 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/>';
+  var moon='<path d="M20.5 14.6A8.6 8.6 0 1 1 9.4 3.5a7 7 0 0 0 11.1 11.1z"/>';
+  function read(){try{return localStorage.getItem('arkan-theme')}catch(e){return null}}
+  function store(v){try{localStorage.setItem('arkan-theme',v)}catch(e){}}
+  function apply(t){root.setAttribute('data-theme',t);icon.innerHTML=(t==='dark')?moon:sun;}
+  var saved=read();
+  apply(saved||((window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light'));
+  btn.addEventListener('click',function(){
+    var next=root.getAttribute('data-theme')==='dark'?'light':'dark';
+    apply(next);store(next);
+  });
+})();
+</script>
+</body>
+</html>

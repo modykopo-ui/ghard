@@ -3,7 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>غرد</title>
+<title>Arkan.inc</title>
+<meta name="theme-color" content="#f2f3f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#08070a" media="(prefers-color-scheme: dark)">
 <script>
 (function () {
   var p = location.pathname || '';
@@ -18,7 +20,44 @@
 })();
 </script>
 <link rel="stylesheet" href="/ghard/assets/fonts.css">
-<style>body{font-family:var(--font-cairo);padding:24px;text-align:center;color:#5F7176}</style>
+<style>
+  :root{
+    --bg:#f2f3f5; --card:rgba(255,255,255,.8); --line:rgba(16,12,14,.10);
+    --ink:#15100f; --ink2:#5c5350; --red:#c30d20; --glow:rgba(255,90,105,.20);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{--bg:#08070a; --card:rgba(255,255,255,.05); --line:rgba(255,255,255,.10);
+      --ink:#f4eef0; --ink2:rgba(244,238,240,.62); --red:#ff3b4e; --glow:rgba(255,59,78,.30);}
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0; display:grid; place-items:center; padding:24px;
+    font-family:var(--font-cairo); background:var(--bg); color:var(--ink);
+    background-image:radial-gradient(680px 500px at 72% -12%,var(--glow),transparent 64%);
+    background-attachment:fixed;
+  }
+  .box{
+    width:100%; max-width:420px; text-align:center; padding:44px 32px; border-radius:28px;
+    border:1px solid var(--line); background:var(--card);
+    backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px);
+    box-shadow:0 40px 90px -60px rgba(0,0,0,.9);
+  }
+  .brand{font-size:15px; font-weight:700; letter-spacing:-.4px; direction:ltr; color:var(--ink2)}
+  h1{margin:18px 0 0; font-size:30px; font-weight:700; letter-spacing:-1.2px}
+  p{margin:12px 0 0; font-size:14px; line-height:1.9; color:var(--ink2)}
+  a{display:inline-block; margin-top:22px; padding:13px 26px; border-radius:14px; color:#fff;
+    text-decoration:none; font-size:14px; font-weight:700;
+    background:linear-gradient(180deg,var(--red),#8d0715);
+    box-shadow:0 16px 40px -18px rgba(255,59,78,.7)}
+</style>
 </head>
-<body>جاري التحويل…</body>
+<body>
+  <div class="box">
+    <div class="brand">Arkan.inc</div>
+    <h1>جاري التحويل…</h1>
+    <p>لو الصفحة ما فتحتش لوحدها، ارجع للرئيسية.</p>
+    <a href="/ghard/">الرئيسية</a>
+  </div>
+</body>
 </html>
