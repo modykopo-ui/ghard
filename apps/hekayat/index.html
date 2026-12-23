@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حكايات — قصص مصورة وروايات عربية</title>
+<meta name="description" content="حكايات — قصص مصورة تتقرا صفحة صفحة، وروايات بأجزاء وأبطال. تحميل آخر نسخة. النسخة 1.8 (9).">
+<meta property="og:title" content="حكايات — قصص مصورة وروايات عربية">
+<meta property="og:description" content="قصص مصورة تتقرا صفحة صفحة، وروايات بأجزاء وأبطال.">
+<meta property="og:image" content="https://modykopo-ui.github.io/ghard/assets/icon-hekayat.png">
+<meta name="theme-color" content="#F1F3F4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#090E10" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../assets/icon-hekayat.png" type="image/png">
+<link rel="apple-touch-icon" href="../../assets/icon-hekayat.png">
+<link rel="stylesheet" href="../../assets/fonts.css">
+<style>
+  *{box-sizing:border-box}
+  :root{
+    --bg:#f2f3f5; --bg2:#e9eaee;
+    --card:rgba(255,255,255,.74); --card2:rgba(255,255,255,.94);
+    --line:rgba(16,12,14,.09); --line-strong:rgba(16,12,14,.18);
+    --ink:#15100f; --muted:#5c5350; --dim:#8d8481;
+    --brand:#c30d20; --brand2:#8d0715; --on-brand:#fff;
+    --glow:rgba(255,90,105,.20);
+    --shadow:0 24px 60px -34px rgba(20,8,10,.45), 0 1px 2px rgba(20,8,10,.05);
+  }
+  html[data-theme="dark"]{
+    --bg:#08070a; --bg2:#0e0a0d;
+    --card:rgba(255,255,255,.045); --card2:rgba(255,255,255,.075);
+    --line:rgba(255,255,255,.09); --line-strong:rgba(255,255,255,.16);
+    --ink:#f4eef0; --muted:rgba(244,238,240,.66); --dim:rgba(244,238,240,.42);
+    --brand:#ff3b4e; --brand2:#c30d20; --on-brand:#fff;
+    --glow:rgba(255,59,78,.30);
+    --shadow:0 40px 90px -50px rgba(0,0,0,.95), inset 0 1px 0 rgba(255,255,255,.05);
+  }
+  html{background:var(--bg)}
+  body{
+    margin:0; color:var(--ink); font-family:var(--font-cairo); font-size:15px; line-height:1.7;
+    -webkit-font-smoothing:antialiased; min-height:100vh; background:var(--bg);
+    background-image:
+      radial-gradient(760px 520px at 76% -8%, var(--glow), transparent 62%),
+      radial-gradient(520px 420px at 10% 4%, rgba(120,20,40,.16), transparent 66%),
+      linear-gradient(180deg, var(--bg2), var(--bg) 58%);
+    background-attachment:fixed;
+  }
+  .page{max-width:640px; margin:0 auto; padding:0 20px 40px}
+
+  .bar{
+    position:sticky; top:0; z-index:20; display:flex; align-items:center; gap:8px;
+    height:60px; margin:0 -20px 22px; padding:0 20px;
+    backdrop-filter:blur(20px) saturate(160%); -webkit-backdrop-filter:blur(20px) saturate(160%);
+    background:linear-gradient(180deg, color-mix(in srgb, var(--bg) 82%, transparent), color-mix(in srgb, var(--bg) 40%, transparent));
+    border-bottom:1px solid var(--line);
+  }
+  .back{display:inline-flex; align-items:center; gap:6px; min-width:0; color:var(--muted);
+    text-decoration:none; font-size:13.5px; font-weight:600; transition:color .25s}
+  .back:hover{color:var(--ink)}
+  .back svg{width:15px; height:15px; flex:none; transform:scaleX(-1)}
+  .back span{overflow:hidden; text-overflow:ellipsis; white-space:nowrap; max-width:46vw}
+  .spacer{flex:1}
+  .iconbtn{
+    display:inline-flex; align-items:center; gap:7px; height:34px; padding:0 14px;
+    border-radius:999px; border:1px solid var(--line-strong); background:var(--card);
+    color:var(--ink); font-family:inherit; font-size:12.5px; font-weight:600; cursor:pointer;
+    backdrop-filter:blur(12px); transition:transform .25s, border-color .25s;
+  }
+  .iconbtn:hover{transform:translateY(-1px); border-color:var(--brand)}
+  .iconbtn svg{width:15px; height:15px}
+  .iconbtn.sq{padding:0; width:34px; justify-content:center}
+
+  .card{
+    position:relative; border:1px solid var(--line); border-radius:26px; padding:28px;
+    background:linear-gradient(180deg, var(--card2), var(--card));
+    box-shadow:var(--shadow); backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px);
+    margin-bottom:16px; overflow:hidden;
+  }
+  .card::before{
+    content:""; position:absolute; inset:-45% -30% auto auto; width:260px; height:260px; border-radius:50%;
+    background:radial-gradient(circle, var(--glow), transparent 66%); pointer-events:none; opacity:.85;
+  }
+
+  .app-hero{padding:34px 28px 30px}
+  .appicon{
+    width:88px; height:88px; border-radius:24px; display:block; background:#fff;
+    box-shadow:0 26px 60px -26px rgba(0,0,0,.55), 0 0 0 1px var(--line-strong);
+  }
+  .app-hero h1{
+    margin:22px 0 0; font-size:clamp(38px,7vw,54px); line-height:1; font-weight:700; letter-spacing:-2.2px;
+    background:linear-gradient(100deg, var(--ink), var(--brand) 130%);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .lede{margin:14px 0 0; color:var(--muted); font-size:15.5px; line-height:1.9; max-width:42ch}
+  .chip{
+    display:inline-flex; align-items:center; gap:6px; margin-top:16px; margin-inline-end:8px;
+    padding:6px 13px; border-radius:999px; border:1px solid var(--line-strong);
+    color:var(--muted); font-size:11.5px; font-weight:600; background:var(--card);
+  }
+  .chip.brand{color:#fff; border-color:transparent; background:linear-gradient(180deg, var(--brand), var(--brand2))}
+  .btn{
+    display:inline-flex; align-items:center; gap:10px; margin-top:22px;
+    padding:15px 30px; border-radius:16px; text-decoration:none; color:#fff;
+    font-size:15px; font-weight:700; letter-spacing:.1px;
+    background:linear-gradient(180deg, var(--brand), var(--brand2));
+    box-shadow:0 18px 44px -18px rgba(255,59,78,.7); transition:transform .3s, box-shadow .3s;
+  }
+  .btn:hover{transform:translateY(-2px); box-shadow:0 24px 54px -18px rgba(255,59,78,.8)}
+  .btn svg{width:17px; height:17px}
+  .keynote{margin:16px 0 0; font-size:12.5px; line-height:1.95; color:var(--dim); max-width:44ch}
+  .meta{margin:10px 0 0; font-size:12px; color:var(--dim)}
+
+  .info{display:flex; gap:16px; align-items:flex-start}
+  .info .ic{
+    flex:none; width:42px; height:42px; border-radius:14px; display:grid; place-items:center;
+    border:1px solid var(--line-strong); background:var(--card); color:var(--brand);
+  }
+  .info .ic svg{width:19px; height:19px}
+  .info h3{margin:0 0 6px; font-size:16.5px; font-weight:700; letter-spacing:-.4px}
+  .info p{margin:0; font-size:14px; line-height:1.9; color:var(--muted)}
+
+  .notes-head{display:flex; align-items:center; gap:10px; margin-bottom:10px}
+  .notes h2{margin:0; font-size:17px; font-weight:700; letter-spacing:-.4px}
+  .notes p{margin:0; font-size:14px; line-height:1.95; color:var(--muted)}
+
+  .shots-head{display:flex; align-items:center; gap:12px; margin:26px 2px 14px}
+  .shots-head h2{margin:0; font-size:17px; font-weight:700; letter-spacing:-.4px}
+  .grow{flex:1}
+  .seg{display:inline-flex; padding:3px; border-radius:999px; border:1px solid var(--line-strong); background:var(--card)}
+  .seg button{
+    border:0; background:transparent; color:var(--muted); font-family:inherit; font-size:12px;
+    font-weight:600; padding:6px 14px; border-radius:999px; cursor:pointer; transition:background .25s,color .25s;
+  }
+  .seg button[aria-pressed="true"]{background:linear-gradient(180deg, var(--brand), var(--brand2)); color:#fff}
+
+  .shots{display:flex; gap:14px; overflow-x:auto; padding:4px 2px 18px; scroll-snap-type:x mandatory}
+  .shots::-webkit-scrollbar{height:0}
+  .phone{flex:none; width:186px; scroll-snap-align:start}
+  .phone img{height:336px; object-fit:cover; object-position:top}
+  .phone img{
+    width:100%; display:block; border-radius:22px; border:1px solid var(--line-strong);
+    box-shadow:0 30px 70px -40px rgba(0,0,0,.85);
+  }
+  .cap{margin-top:9px; text-align:center; font-size:11.5px; color:var(--dim); font-weight:600}
+
+  footer{
+    display:flex; align-items:center; gap:8px; flex-wrap:wrap;
+    margin-top:26px; padding-top:18px; border-top:1px solid var(--line);
+    font-size:12px; color:var(--dim);
+  }
+  footer a{color:var(--muted); text-decoration:none}
+  footer a:hover{color:var(--brand)}
+  .sep{opacity:.5}
+
+  @media (max-width:520px){
+    .card{padding:22px; border-radius:22px}
+    .app-hero{padding:26px 22px 24px}
+    .phone{width:158px}
+    .iconbtn span{display:none}
+    .iconbtn{padding:0; width:34px; justify-content:center}
+  }
+</style></head>
+<body>
+<div class="page">
+
+  <div class="bar">
+    <a class="back" href="../../">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M10 5l7 7-7 7"/></svg>
+      <span data-i18n="studio">أركان لتطوير وإنشاء التطبيقات</span>
+    </a>
+    <span class="spacer"></span>
+    <button class="iconbtn" id="langBtn" type="button" aria-label="Switch to English">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 2.5 15.4 0 18M12 3c-2.5 2.6-2.5 15.4 0 18"/></svg>
+      <span id="langLabel">English</span>
+    </button>
+    <button class="iconbtn sq" id="themeBtn" type="button" aria-label="تبديل المظهر">
+      <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.6 12h2.2M19.2 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
+    </button>
+  </div>
+
+  <div class="card app-hero">
+    <img class="appicon" src="../../assets/icon-hekayat.png" alt="حكايات" width="84" height="84">
+    <h1>حكايات</h1>
+    <p class="lede" data-i18n="tag">قصص مصورة تتقرا صفحة صفحة، وروايات بأجزاء وأبطال.</p>
+    <span class="chip" data-version hidden></span>
+    <a class="btn" href="../../hekayat/hekayat.apk" download>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="M7.6 10.6 12 15l4.4-4.4"/><path d="M5 19.5h14"/></svg>
+      <span data-i18n="downloadApp">تحميل التطبيق</span>
+    </a>
+    <p class="meta" data-meta hidden></p>
+  </div>
+
+  <div class="card info">
+    <span class="ic">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5h6a2.5 2.5 0 0 1 2.5 2.5v11A2 2 0 0 0 10.5 17H4z"/><path d="M20 5.5h-6A2.5 2.5 0 0 0 11.5 8v11A2 2 0 0 1 13.5 17H20z"/></svg>
+    </span>
+    <div>
+      <h3 data-i18n="storyTitle">قصص مصورة</h3>
+      <p data-i18n="storyBody">كل قصة صفحاتها مرسومة، تتقرا صفحة بعد صفحة بإيقاع هادي، من غير إعلانات ولا مقاطعة.</p>
+    </div>
+  </div>
+
+  <div class="card info">
+    <span class="ic">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 3.8 8 12 12.5 20.2 8z"/><path d="m3.8 12.6 8.2 4.5 8.2-4.5"/><path d="m3.8 16.9 8.2 4.5 8.2-4.5"/></svg>
+    </span>
+    <div>
+      <h3 data-i18n="novelTitle">روايات بأجزاء</h3>
+      <p data-i18n="novelBody">روايات طويلة بأجزاء وأبطال، وكل جزء شاشة لوحده، مرتّبة من الأحدث للأقدم.</p>
+    </div>
+  </div>
+
+  <div class="card notes" id="notesCard">
+    <div class="notes-head">
+      <h2 data-i18n="whatsNew">الجديد في النسخة</h2>
+      <span class="chip brand" data-version="cfg" hidden></span>
+    </div>
+    <p data-note></p>
+  </div>
+
+  <div class="shots-head">
+    <h2 data-i18n="shots">لقطات من التطبيق</h2>
+  </div>
+  <div class="shots">
+    <div class="phone"><img src="../../assets/shots-hekayat/home.webp" alt="لقطة من رئيسية حكايات" width="822" height="1782"><div class="cap" data-i18n="cap1">الرئيسية</div></div>
+    <div class="phone"><img src="../../assets/shots-hekayat/reader.webp" alt="لقطة من قارئ القصص في حكايات" width="822" height="1782" loading="lazy"><div class="cap" data-i18n="cap2">قراءة قصة</div></div>
+    <div class="phone"><img src="../../assets/shots-hekayat/novels.webp" alt="لقطة من شاشة الروايات في حكايات" width="822" height="1782" loading="lazy"><div class="cap" data-i18n="cap3">روايات</div></div>
+    <div class="phone"><img src="../../assets/shots-hekayat/novel-reader.webp" alt="لقطة من قارئ الروايات في حكايات" width="822" height="1782" loading="lazy"><div class="cap" data-i18n="cap4">قراءة رواية</div></div>
+    <div class="phone"><img src="../../assets/shots-hekayat/library.webp" alt="لقطة من مكتبتي في حكايات" width="822" height="1782" loading="lazy"><div class="cap" data-i18n="cap5">مكتبتي</div></div>
+  </div>
+
+  <footer>
+    <span data-i18n="foot">حكايات · قصص وروايات عربية</span>
+    <span class="sep">·</span>
+    <a href="../../" data-i18n="home">الرئيسية</a>
+  </footer>
+
+</div>
+
+<script>
+(function () {
+  var VER = { name: '1.8', code: '9', date: '2026-12-23',
+    note: {
+      ar: 'خط Cairo بقى خط التطبيق كله، وقارئ روايات جديد بأجزاء وأبطال، وتحسينات في قراءة القصص. النسخة موقّعة بنفس مفتاح الإصدارات اللي فاتت، فالتحديث بيتثبت فوق القديم من غير حذف.',
+      en: 'Cairo is now the app font throughout, a new novels reader with parts and characters, and reading improvements. Signed with the same key as earlier builds, so it installs over the old version.'
+    }
+  };
+  var I18N = {
+    ar: {
+      dir: 'rtl', code: 'ar',
+      title: 'حكايات — قصص مصورة وروايات عربية',
+      studio: 'أركان لتطوير وإنشاء التطبيقات',
+      tag: 'قصص مصورة تتقرا صفحة صفحة، وروايات بأجزاء وأبطال.',
+      downloadApp: 'تحميل التطبيق',
+      whatsNew: 'الجديد في النسخة',
+      shots: 'لقطات من التطبيق',
+      storyTitle: 'قصص مصورة',
+      storyBody: 'كل قصة صفحاتها مرسومة، تتقرا صفحة بعد صفحة بإيقاع هادي، من غير إعلانات ولا مقاطعة.',
+      novelTitle: 'روايات بأجزاء',
+      novelBody: 'روايات طويلة بأجزاء وأبطال، وكل جزء شاشة لوحده، مرتّبة من الأحدث للأقدم.',
+      cap1: 'الرئيسية', cap2: 'قراءة قصة', cap3: 'روايات', cap4: 'قراءة رواية', cap5: 'مكتبتي',
+      foot: 'حكايات · قصص وروايات عربية',
+      home: 'الرئيسية',
+      lang: 'English',
+      langAria: 'Switch to English',
+      toDark: 'التبديل إلى الوضع الغامق',
+      toLight: 'التبديل إلى الوضع الفاتح',
+      ver: 'الإصدار ',
+      updated: 'أندرويد · آخر تحديث '
+    },
+    en: {
+      dir: 'ltr', code: 'en',
+      title: 'Hekayat — Arabic picture stories and novels',
+      studio: 'Arkan for App Development',
+      tag: 'Picture stories read page by page, and novels in parts with characters.',
+      downloadApp: 'Download the app',
+      whatsNew: 'New in this version',
+      shots: 'Screens from the app',
+      storyTitle: 'Picture stories',
+      storyBody: 'Every story is illustrated and read page by page at a calm pace, with no ads and no interruptions.',
+      novelTitle: 'Novels in parts',
+      novelBody: 'Long novels with parts and characters. Each part is its own screen, newest first.',
+      cap1: 'Home', cap2: 'Reading a story', cap3: 'Novels', cap4: 'Reading a novel', cap5: 'My library',
+      foot: 'Hekayat · Arabic stories and novels',
+      home: 'Home',
+      lang: 'العربية',
+      langAria: 'التبديل إلى العربية',
+      toDark: 'Switch to dark mode',
+      toLight: 'Switch to light mode',
+      ver: 'Version ',
+      updated: 'Android · updated '
+    }
+  };
+  var html = document.documentElement;
+  var langBtn = document.getElementById('langBtn');
+  var langLabel = document.getElementById('langLabel');
+  var themeBtn = document.getElementById('themeBtn');
+  var themeIcon = document.getElementById('themeIcon');
+
+  function store(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function read(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+
+  var lang = read('arkan-lang') === 'en' ? 'en' : 'ar';
+  var theme = read('arkan-theme');
+  if (theme !== 'dark' && theme !== 'light') {
+    theme = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+  }
+
+  function paintVersion() {
+    var slots = document.querySelectorAll('[data-version]');
+    for (var i = 0; i < slots.length; i++) {
+      slots[i].textContent = I18N[lang].ver + VER.name + ' (' + VER.code + ')';
+      slots[i].hidden = false;
+    }
+  }
+
+  function paintNote() {
+    var slot = document.querySelector('[data-note]');
+    if (slot) slot.textContent = VER.note[lang];
+  }
+
+  function paintMeta() {
+    var slot = document.querySelector('[data-meta]');
+    if (!slot) return;
+    var d = new Date(VER.date + 'T12:00:00');
+    if (isNaN(d.getTime())) { slot.hidden = true; return; }
+    var fmt;
+    try {
+      fmt = new Intl.DateTimeFormat(lang === 'ar' ? 'ar-EG-u-nu-latn' : 'en-GB',
+        { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Africa/Cairo' });
+    } catch (e) {
+      fmt = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+    }
+    slot.textContent = I18N[lang].updated + fmt.format(d);
+    slot.hidden = false;
+  }
+
+  function applyTheme() {
+    html.setAttribute('data-theme', theme);
+    var d = I18N[lang];
+    themeBtn.setAttribute('aria-label', theme === 'dark' ? d.toLight : d.toDark);
+    themeIcon.innerHTML = theme === 'dark'
+      ? '<path d="M20.5 14.2A8.6 8.6 0 1 1 9.8 3.5a6.9 6.9 0 0 0 10.7 10.7Z"/>'
+      : '<circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.6 12h2.2M19.2 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/>';
+  }
+
+  function applyLang() {
+    var d = I18N[lang];
+    html.lang = d.code;
+    html.dir = d.dir;
+    document.title = d.title;
+    var els = document.querySelectorAll('[data-i18n]');
+    for (var i = 0; i < els.length; i++) {
+      var k = els[i].getAttribute('data-i18n');
+      if (d[k] !== undefined) els[i].textContent = d[k];
+    }
+    langLabel.textContent = d.lang;
+    langBtn.setAttribute('aria-label', d.langAria);
+    paintVersion();
+    paintNote();
+    paintMeta();
+    applyTheme();
+  }
+
+  themeBtn.addEventListener('click', function () {
+    theme = theme === 'dark' ? 'light' : 'dark';
+    store('arkan-theme', theme);
+    applyTheme();
+  });
+  langBtn.addEventListener('click', function () {
+    lang = lang === 'ar' ? 'en' : 'ar';
+    store('arkan-lang', lang);
+    applyLang();
+  });
+
+  applyLang();
+})();
+</script>
+</body>
+</html>
