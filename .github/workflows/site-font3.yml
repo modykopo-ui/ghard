@@ -1,0 +1,50 @@
+name: site-font3
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/site-font3.yml'
+permissions:
+  contents: write
+jobs:
+  font:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Load Noto Sans Arabic on both pages
+        run: |
+          python3 - <<'PY'
+          LINKS = ('<link rel="preconnect" href="https://fonts.googleapis.com">\n'
+                   '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
+                   '<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">\n')
+          STACK = 'font-family:"Noto Sans Arabic",system-ui,sans-serif;'
+
+          p = 'index.html'
+          s = open(p, encoding='utf-8').read()
+          old = 'font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;'
+          assert s.count(old) == 1, 'home font rule missing'
+          assert 'fonts.googleapis.com' not in s, 'home already has font links'
+          s = s.replace(old, STACK)
+          assert s.count('<style>') == 1, 'home style tag'
+          s = s.replace('<style>', LINKS + '<style>', 1)
+          open(p, 'w', encoding='utf-8').write(s)
+          print('home page updated')
+
+          p = 'apps/ghard/index.html'
+          s = open(p, encoding='utf-8').read()
+          old = '    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;'
+          assert s.count(old) == 1, 'app font rule missing'
+          assert 'fonts.googleapis.com' not in s, 'app already has font links'
+          s = s.replace(old, '    ' + STACK)
+          anchor = '<link rel="apple-touch-icon" href="../../assets/icon.png">\n'
+          assert s.count(anchor) == 1, 'app anchor missing'
+          s = s.replace(anchor, anchor + LINKS, 1)
+          open(p, 'w', encoding='utf-8').write(s)
+          print('app page updated')
+          PY
+          rm -f .github/workflows/site-font3.yml
+          git config user.name ghard-bot
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add -A
+          git commit -m "Site: load Noto Sans Arabic and use it site-wide [skip ci]"
+          git push
